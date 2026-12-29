@@ -1,6 +1,6 @@
-# ReelsBuddy Website
+# Eyeline Website
 
-Static, dependency-light implementation of the ReelsBuddy website as an
+Static, dependency-light implementation of the Eyeline website as an
 endorsed Playsout product. The site follows the approved Playsout identity:
 official master logo, Playsout and Red Hat Display typefaces, approved colour
 tokens and 3D material renders. It targets `https://reels.playsout.com`.
@@ -21,7 +21,7 @@ There is no frontend bundling step. For a deployable package, run:
 pwsh -NoProfile -File .\build-release.ps1
 ```
 
-This writes the web root to `dist/reelsbuddy-site-YYYYMMDD/`, together with a
+This writes the web root to `dist/eyeline-site-YYYYMMDD/`, together with a
 ZIP archive and SHA-256 checksum. Upload the contents of the release directory
 to the web root, or deploy the ZIP through your hosting provider.
 
@@ -33,11 +33,11 @@ optional for providers that use the included `_headers` file.
 Add the signed production installer URLs in `site-config.js`:
 
 ```js
-window.REELSBUDDY_SITE_CONFIG = {
+window.EYELINE_SITE_CONFIG = {
   downloads: {
-    macAppleSilicon: "https://.../ReelsBuddy-arm64.dmg",
-    macIntel: "https://.../ReelsBuddy-x64.dmg",
-    windows: "https://.../ReelsBuddy-Setup.exe"
+    macAppleSilicon: "https://.../Eyeline-arm64.dmg",
+    macIntel: "https://.../Eyeline-x64.dmg",
+    windows: "https://.../Eyeline-Setup.exe"
   }
 };
 ```
@@ -73,7 +73,7 @@ approved language policy and approved CJK typography.
 - `assets/brand/playsout-icons-sprite.svg`: approved Playsout interface icons.
 - `assets/brand/renders/*.png`: approved 3D material renders used in the
   workflow and final CTA. The hero temporarily uses `assets/banner.mp4`.
-- `assets/brand/og-reelsbuddy.jpg`: 1200x630 social sharing card generated from
+- `assets/brand/og-eyeline.jpg`: 1200x630 social sharing card generated from
   the new homepage hero.
 - `_headers`: cache and security defaults for Netlify or Cloudflare Pages.
 - `deploy/nginx.conf.example`: self-hosted Nginx baseline with gzip and cache
@@ -123,8 +123,8 @@ errors. Run the full axe/Lighthouse and real-device matrix again before launch.
 - Replace the starter legal copy with counsel-reviewed policy text.
 - Add real installer URLs in `site-config.js`.
 - Replace the remaining concept footage in the Work section with approved
-  ReelsBuddy output footage and product captures.
-- Confirm the formal ReelsBuddy sub-brand lockup, product copy, copyright and
+  Eyeline output footage and product captures.
+- Confirm the formal Eyeline sub-brand lockup, product copy, copyright and
   company contact details with Playsout.
 - Complete the deferred performance and mobile pacing pass before launch.
 - Add analytics only after a privacy decision and consent strategy are approved.

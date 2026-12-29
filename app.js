@@ -1,11 +1,11 @@
 (() => {
-  const root = document.getElementById('reelsbuddy-homepage');
+  const root = document.getElementById('eyeline-homepage');
   if (!root) return;
 
   const menuButton = document.getElementById('rb-menu-button');
   const mobileNav = document.getElementById('rb-mobile-nav');
   const downloadStatus = document.getElementById('rb-download-status');
-  const siteConfig = window.REELSBUDDY_SITE_CONFIG || {};
+  const siteConfig = window.EYELINE_SITE_CONFIG || {};
   const downloads = siteConfig.downloads || {};
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -63,7 +63,7 @@
   const workflowStages = {
     direction: {
       title: 'Idea',
-      body: 'Bring a line, a link, a reference, a file or a dataset. ReelsBuddy helps turn the first thought into a clear direction.'
+      body: 'Bring a line, a link, a reference, a file or a dataset. Eyeline helps turn the first thought into a clear direction.'
     },
     script: {
       title: 'Proposal',

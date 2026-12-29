@@ -1,20 +1,20 @@
-# ReelsBuddy Website - Brand Design Direction
+# Eyeline Website - Brand Design Direction
 
 Status: first web design pass implemented. Product output footage, the formal
-ReelsBuddy sub-brand lockup, Chinese homepage policy, installer URLs and final
+Eyeline sub-brand lockup, Chinese homepage policy, installer URLs and final
 legal copy remain subject to brand and product approval.
 
 ## 1. Brand Architecture
 
-ReelsBuddy is a new product under Playsout. The product keeps its own name,
+Eyeline is a new product under Playsout. The product keeps its own name,
 audience and product story, while the website identity inherits the approved
 Playsout master brand.
 
 - Parent brand: Playsout.
-- Product brand: ReelsBuddy.
+- Product brand: Eyeline.
 - Working endorsement: the official Playsout horizontal lockup is shown
-  beside a separately typeset `ReelsBuddy` product name.
-- Do not draw, trace or improvise a combined Playsout + ReelsBuddy lockup.
+  beside a separately typeset `Eyeline` product name.
+- Do not draw, trace or improvise a combined Playsout + Eyeline lockup.
   Request an approved sub-brand asset before replacing the current typographic
   endorsement.
 - The homepage is English only. Do not expose a Chinese homepage until the
@@ -41,7 +41,7 @@ Name: **One eye, many cuts.**
 
 The Playsout chameleon mark acts as the director's eye. Its shape never
 changes; the material changes between contexts and formats. This gives
-ReelsBuddy its own product-native expression without inventing a parallel
+Eyeline its own product-native expression without inventing a parallel
 colour or illustration system. The current first pass temporarily uses the
 legacy `assets/banner.mp4` in the opening hero until the approved "director's
 eye" film is ready.
@@ -101,7 +101,7 @@ Self-hosted files live under `assets/brand/`.
 
 ### Header
 
-Official Playsout anthracite lockup, a divider and the ReelsBuddy product name.
+Official Playsout anthracite lockup, a divider and the Eyeline product name.
 Desktop navigation: Formats, Workflow, Work. Compact screens use the approved
 menu icon and a flat mobile navigation panel.
 
@@ -135,12 +135,12 @@ row controls one detail block. The
 second step confirms the generated storyboard, creative approach, script, shot
 sequence and visual direction before production. The right column uses the approved
 aluminium render. This replaces the old simulated editor with a brand-safe
-editorial presentation until real ReelsBuddy product captures are approved.
+editorial presentation until real Eyeline product captures are approved.
 
 ### Work
 
 Three large motion previews: brand promo, social ad and data story. Existing
-concept videos remain clearly labelled. Replace them with approved ReelsBuddy
+concept videos remain clearly labelled. Replace them with approved Eyeline
 outputs before launch.
 
 ### Final CTA And Footer
@@ -160,8 +160,8 @@ uses the official white Playsout lockup on Anthracite.
 
 ## 9. Pending Decisions And Assets
 
-- Approved ReelsBuddy sub-brand lockup and icon.
-- Real ReelsBuddy product captures and approved output footage.
+- Approved Eyeline sub-brand lockup and icon.
+- Real Eyeline product captures and approved output footage.
 - Formal approval for any Chinese homepage, plus approved CJK typography.
 - Signed installer URLs.
 - Counsel-reviewed legal copy.

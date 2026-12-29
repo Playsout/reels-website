@@ -14,18 +14,18 @@
     privacy: {
       en: {
         title: 'Privacy Policy',
-        eyebrow: 'ReelsBuddy / Legal',
+        eyebrow: 'Eyeline / Legal',
         updated: 'Last updated: October 30, 2026',
         body: `
-          <p>This policy explains how the ReelsBuddy website handles information. ReelsBuddy is a desktop application published by Playsout.</p>
+          <p>This policy explains how the Eyeline website handles information. Eyeline is a desktop application published by Playsout.</p>
           <h2>Website information</h2>
-          <p>The ReelsBuddy website does not require an account. We do not ask you to upload creative files through this website.</p>
+          <p>The Eyeline website does not require an account. We do not ask you to upload creative files through this website.</p>
           <h2>Language preference</h2>
           <p>The website may store your language choice in your browser so that the interface opens in the language you selected. You can remove this preference by clearing your browser storage.</p>
           <h2>Hosting and technical data</h2>
           <p>Our hosting provider may process standard technical information such as request logs, browser type and approximate region for security, reliability and performance. We do not use this website for advertising profiles.</p>
           <h2>Desktop application</h2>
-          <p>When you use ReelsBuddy on your computer, account, project and cloud-processing data may be handled differently. Those practices are described inside the application and should be reviewed before you upload private material.</p>
+          <p>When you use Eyeline on your computer, account, project and cloud-processing data may be handled differently. Those practices are described inside the application and should be reviewed before you upload private material.</p>
           <h2>Third-party links</h2>
           <p>This website may link to Playsout or other services. Their own privacy policies apply when you visit them.</p>
           <h2>Changes</h2>
@@ -34,18 +34,18 @@
       },
       zh: {
         title: '隐私政策',
-        eyebrow: 'ReelsBuddy / 法律信息',
+        eyebrow: 'Eyeline / 法律信息',
         updated: '最后更新：2026 年 10 月 30 日',
         body: `
-          <p>本政策说明 ReelsBuddy 网站如何处理信息。ReelsBuddy 是由 Playsout 发布的桌面应用程序。</p>
+          <p>本政策说明 Eyeline 网站如何处理信息。Eyeline 是由 Playsout 发布的桌面应用程序。</p>
           <h2>网站信息</h2>
-          <p>ReelsBuddy 网站无需账户即可访问，我们不会要求你通过本网站上传创作文件。</p>
+          <p>Eyeline 网站无需账户即可访问，我们不会要求你通过本网站上传创作文件。</p>
           <h2>语言偏好</h2>
           <p>网站可能在浏览器中保存你的语言选择，以便下次以相同语言打开。你可以通过清除浏览器存储来移除该偏好。</p>
           <h2>托管与技术数据</h2>
           <p>托管服务提供商可能出于安全、可靠性和性能目的处理常规技术信息，例如请求日志、浏览器类型和大致地区。本网站不用于建立广告画像。</p>
           <h2>桌面应用</h2>
-          <p>在电脑上使用 ReelsBuddy 时，账户、项目和云端处理数据可能适用不同规则。相关信息以应用内说明为准；上传私密素材前请先阅读。</p>
+          <p>在电脑上使用 Eyeline 时，账户、项目和云端处理数据可能适用不同规则。相关信息以应用内说明为准；上传私密素材前请先阅读。</p>
           <h2>第三方链接</h2>
           <p>本网站可能链接至 Playsout 或其他服务。访问这些服务时，适用其各自的隐私政策。</p>
           <h2>政策更新</h2>
@@ -56,14 +56,14 @@
     terms: {
       en: {
         title: 'Terms of Use',
-        eyebrow: 'ReelsBuddy / Legal',
+        eyebrow: 'Eyeline / Legal',
         updated: 'Last updated: October 30, 2026',
         body: `
-          <p>These terms govern use of the ReelsBuddy informational website. Use of the desktop application may be subject to additional terms presented inside the product.</p>
+          <p>These terms govern use of the Eyeline informational website. Use of the desktop application may be subject to additional terms presented inside the product.</p>
           <h2>Website purpose</h2>
-          <p>This website describes ReelsBuddy and provides product information and download entry points. Content may change as the product develops.</p>
+          <p>This website describes Eyeline and provides product information and download entry points. Content may change as the product develops.</p>
           <h2>Intellectual property</h2>
-          <p>ReelsBuddy, Playsout and associated names, marks, visual systems and website content are protected by applicable intellectual property laws. You may not copy or redistribute them for commercial use without permission.</p>
+          <p>Eyeline, Playsout and associated names, marks, visual systems and website content are protected by applicable intellectual property laws. You may not copy or redistribute them for commercial use without permission.</p>
           <h2>Acceptable use</h2>
           <p>You agree not to interfere with the website, attempt unauthorized access, introduce malicious code or use the site in a way that violates applicable law.</p>
           <h2>Third-party services</h2>
@@ -76,14 +76,14 @@
       },
       zh: {
         title: '服务条款',
-        eyebrow: 'ReelsBuddy / 法律信息',
+        eyebrow: 'Eyeline / 法律信息',
         updated: '最后更新：2026 年 10 月 30 日',
         body: `
-          <p>本条款适用于 ReelsBuddy 产品介绍网站。桌面应用的使用可能同时适用应用内展示的附加条款。</p>
+          <p>本条款适用于 Eyeline 产品介绍网站。桌面应用的使用可能同时适用应用内展示的附加条款。</p>
           <h2>网站用途</h2>
-          <p>本网站用于介绍 ReelsBuddy，并提供产品信息和下载入口。随着产品发展，网站内容可能发生变化。</p>
+          <p>本网站用于介绍 Eyeline，并提供产品信息和下载入口。随着产品发展，网站内容可能发生变化。</p>
           <h2>知识产权</h2>
-          <p>ReelsBuddy、Playsout 及相关名称、标识、视觉系统和网站内容受适用知识产权法律保护。未经许可，不得将其复制或再分发用于商业用途。</p>
+          <p>Eyeline、Playsout 及相关名称、标识、视觉系统和网站内容受适用知识产权法律保护。未经许可，不得将其复制或再分发用于商业用途。</p>
           <h2>可接受使用</h2>
           <p>你同意不干扰网站运行、不尝试未经授权的访问、不引入恶意代码，也不以违反适用法律的方式使用本网站。</p>
           <h2>第三方服务</h2>
@@ -102,7 +102,7 @@
   function render(language, persist = true) {
     const dictionary = pages[page][language];
     document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
-    document.title = `${dictionary.title} - ReelsBuddy`;
+    document.title = `${dictionary.title} - Eyeline`;
     titleNode.textContent = dictionary.title;
     eyebrowNode.textContent = dictionary.eyebrow;
     updatedNode.textContent = dictionary.updated;
@@ -125,7 +125,7 @@
 
     if (!persist) return;
     try {
-      localStorage.setItem('reelsbuddy-concept-language', language);
+      localStorage.setItem('eyeline-language', language);
     } catch {}
     try {
       const url = new URL(window.location.href);
@@ -147,7 +147,7 @@
   let initialLanguage = hasQueryLanguage ? queryLanguage : 'en';
   if (!hasQueryLanguage) {
     try {
-      const storedLanguage = localStorage.getItem('reelsbuddy-concept-language');
+      const storedLanguage = localStorage.getItem('eyeline-language');
       if (storedLanguage === 'zh' || storedLanguage === 'en') initialLanguage = storedLanguage;
     } catch {}
   }

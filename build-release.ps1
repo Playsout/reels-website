@@ -6,7 +6,7 @@ $ErrorActionPreference = "Stop"
 
 $siteRoot = $PSScriptRoot
 $distRoot = Join-Path $siteRoot "dist"
-$packageName = "reelsbuddy-site-$Version"
+$packageName = "eyeline-site-$Version"
 $stageRoot = Join-Path $distRoot $packageName
 $archivePath = Join-Path $distRoot "$packageName.zip"
 $checksumPath = Join-Path $distRoot "$packageName.sha256"
