@@ -30,7 +30,7 @@ Primary headline:
 
 Supporting line:
 
-> Turn a line, a link, or your footage into an editable short video.
+> Eyeline is a desktop AI video studio that turns a line, a link, or your footage into a finished video.
 
 All claims, format names and numbers remain product copy candidates until
 formally approved.
