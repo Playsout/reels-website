@@ -68,8 +68,13 @@ approved language policy and approved CJK typography.
   text face.
 - `assets/brand/OFL-RedHatDisplay.txt`: SIL Open Font License for Red Hat
   Display.
-- `assets/brand/playsout-app-icon.png`: approved Playsout icon source, used to
-  generate the favicon and install icons.
+- `assets/brand/playsout-app-icon.png`: approved Playsout icon source, retained
+  unchanged as a parent-brand asset.
+- `assets/brand/favicon-eyeline-32.png`,
+  `assets/brand/apple-touch-icon-eyeline-180.png`,
+  `assets/brand/eyeline-icon-192.png` and
+  `assets/brand/eyeline-icon-512.png`: Eyeline browser and install icons
+  generated from the official transparent chameleon render.
 - `assets/brand/playsout-icons-sprite.svg`: approved Playsout interface icons.
 - `assets/brand/renders/*.png`: approved 3D material renders used in the
   workflow and final CTA. The hero temporarily uses `assets/banner.mp4`.
