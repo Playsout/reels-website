@@ -1,4216 +1,1378 @@
 @font-face {
-  font-family: 'Manrope';
-  src: url('./assets/manrope-latin.woff2') format('woff2');
+  font-family: 'Playsout';
+  src: url('./assets/brand/playsout-semibold.woff2') format('woff2');
   font-style: normal;
-  font-weight: 400 800;
+  font-weight: 600;
   font-display: swap;
+}
+
+@font-face {
+  font-family: 'Red Hat Display';
+  src: url('./assets/brand/redhatdisplay-variable.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+:root {
+  --po-anthracite: #25282A;
+  --po-white: #FFFFFF;
+  --po-studio-grey: #D7D7D5;
+  --po-light-grey: #F2F2F0;
+  --po-workflow-grey: #D5D5D3;
+  --po-spectrum-01: #EFE5DC;
+  --po-spectrum-02: #C1FBA4;
+  --po-spectrum-03: #09BBB6;
+  --po-spectrum-04: #06D6A0;
+  --po-spectrum-05: #CDECFF;
+  --po-spectrum-06: #C1CBF4;
+  --po-spectrum-07: #3A86FF;
+  --po-spectrum-08: #462FF2;
+  --po-spectrum-09: #8338EC;
+  --po-spectrum-10: #F5D2F7;
+  --po-spectrum-11: #F5CAC3;
+  --po-spectrum-12: #FFA6C9;
+  --po-spectrum-13: #FF006E;
+  --po-spectrum-14: #FFEF9F;
+  --po-spectrum-15: #FFBE0B;
+  --po-spectrum-16: #F37022;
+  --po-spectrum-17: #FB5607;
+  --po-spectrum-18: #FF2802;
+  --po-spectrum-19: #D81F26;
+  --po-spectrum-20: #453630;
+  --rb-max: 1360px;
+  --rb-gutter: clamp(20px, 4vw, 64px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
-  background: #111210;
+  background: var(--po-anthracite);
 }
 
 body {
+  min-width: 320px;
   margin: 0;
-  background: #111210;
+  overflow-x: hidden;
+  background: var(--po-studio-grey);
+  color: var(--po-anthracite);
+  font-family: 'Red Hat Display', sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
 }
 
-body,
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
 button,
-a,
-input {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+}
+
+::selection {
+  background: var(--po-anthracite);
+  color: var(--po-white);
+}
+
+:is(a, button):focus-visible {
+  border-radius: 4px;
+  outline: 3px solid var(--po-anthracite);
+  outline-offset: 4px;
 }
 
 .skip-link {
   position: fixed;
-  left: 16px;
   top: 12px;
-  z-index: 100;
-  padding: 10px 14px;
-  transform: translateY(-150%);
-  border-radius: 5px;
-  background: #d7ff63;
-  color: #111210;
-  font: 700 13px/1.2 'Manrope', 'Microsoft YaHei', sans-serif;
+  left: 12px;
+  z-index: 200;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--po-anthracite);
+  color: var(--po-white);
+  font-weight: 600;
   text-decoration: none;
-  transition: transform 150ms ease;
+  transform: translateY(-160%);
 }
 
 .skip-link:focus {
   transform: translateY(0);
 }
 
-    #reelsbuddy-homepage-concept {
-      --rb-ink: #111210;
-      --rb-paper: #f4f1e9;
-      --rb-white: #fffdf7;
-      --rb-orange: #ff5c35;
-      --rb-lime: #d7ff63;
-      --rb-blue: #6da2ff;
-      --rb-cyan: #79dfd0;
-      --rb-yellow: #f4cf55;
-      --rb-muted: #6d6b64;
-      --rb-line: rgba(17, 18, 16, 0.13);
-      --rb-mono: 'IBM Plex Mono', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', monospace;
-      --rb-sans: 'Manrope', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-      color: var(--rb-ink);
-      background: var(--rb-paper);
-      font-family: var(--rb-sans);
-      font-size: 16px;
-      line-height: 1.45;
-      overflow-x: clip;
-      overflow-y: visible;
-      border-radius: 0;
-    }
-
-    #reelsbuddy-homepage-concept *,
-    #reelsbuddy-homepage-concept *::before,
-    #reelsbuddy-homepage-concept *::after {
-      box-sizing: border-box;
-    }
-
-    #reelsbuddy-homepage-concept button,
-    #reelsbuddy-homepage-concept a {
-      font: inherit;
-    }
-
-    #reelsbuddy-homepage-concept button {
-      color: inherit;
-    }
-
-    #reelsbuddy-homepage-concept .rb-page {
-      background: var(--rb-paper);
-    }
-
-    #reelsbuddy-homepage-concept .rb-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      width: 100%;
-      padding: 18px 34px;
-      color: #fff;
-      background: #111210;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    #reelsbuddy-homepage-concept .rb-logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      min-width: max-content;
-      text-decoration: none;
-      color: #fff;
-    }
-
-    #reelsbuddy-homepage-concept .rb-logo-mark {
-      display: block;
-      width: 34px;
-      height: 34px;
-      object-fit: cover;
-      border: 1px solid #44443f;
-      border-radius: 8px;
-      background: #22221f;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    #reelsbuddy-homepage-concept .rb-logo-copy {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      line-height: 1;
-    }
-
-    #reelsbuddy-homepage-concept .rb-logo-name {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-    }
-
-    #reelsbuddy-homepage-concept .rb-logo-by {
-      color: #97978e;
-      font-family: var(--rb-mono);
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    #reelsbuddy-homepage-concept .rb-nav {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-nav a {
-      border: 0;
-      background: transparent;
-      color: #b9b9b2;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 9px 12px;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-nav a:hover,
-    #reelsbuddy-homepage-concept .rb-nav a[aria-current] {
-      color: #fff;
-    }
-
-    #reelsbuddy-homepage-concept .rb-header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-lang-switch {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      padding: 2px;
-      border: 1px solid #3b3b36;
-      border-radius: 6px;
-      background: #1b1b19;
-    }
-
-    #reelsbuddy-homepage-concept .rb-lang-switch button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 32px;
-      min-height: 28px;
-      padding: 0 6px;
-      border: 0;
-      border-radius: 4px;
-      background: transparent;
-      color: #92928a;
-      font-family: var(--rb-mono);
-      font-size: 11px;
-      font-weight: 600;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    #reelsbuddy-homepage-concept .rb-lang-switch button[aria-pressed="true"] {
-      background: var(--rb-paper);
-      color: var(--rb-ink);
-    }
-
-    #reelsbuddy-homepage-concept .rb-download {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 40px;
-      padding: 0 16px;
-      border: 1px solid #fff;
-      border-radius: 6px;
-      background: #fff;
-      color: #111210;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-download:hover {
-      background: var(--rb-lime);
-      border-color: var(--rb-lime);
-    }
-
-    #reelsbuddy-homepage-concept .rb-menu-button {
-      display: none;
-      width: 40px;
-      height: 40px;
-      place-items: center;
-      border: 1px solid #41413c;
-      border-radius: 6px;
-      background: transparent;
-      color: #fff;
-      cursor: pointer;
-    }
-
-    #reelsbuddy-homepage-concept .rb-mobile-nav {
-      display: none;
-      padding: 8px 18px 18px;
-      background: #111210;
-      color: #fff;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    #reelsbuddy-homepage-concept .rb-mobile-nav.is-open {
-      display: grid;
-      gap: 3px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-mobile-nav button {
-      display: block;
-      width: 100%;
-      padding: 12px;
-      border: 0;
-      border-bottom: 1px solid #2c2c28;
-      background: transparent;
-      color: #d9d9d3;
-      text-align: left;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-mobile-nav a {
-      display: block;
-      width: 100%;
-      padding: 12px;
-      border-bottom: 1px solid #2c2c28;
-      color: #d9d9d3;
-      text-decoration: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-mobile-nav a:hover {
-      color: #fff;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero {
-      position: relative;
-      isolation: isolate;
-      display: grid;
-      place-items: center;
-      min-height: 650px;
-      padding: 72px 32px 92px;
-      overflow: hidden;
-      background: #111210;
-      color: #fff;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-wall {
-      position: absolute;
-      inset: -18px;
-      z-index: -2;
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      grid-auto-rows: 192px;
-      gap: 10px;
-      transform: scale(1.01);
-      opacity: 0.66;
-      filter: saturate(0.78);
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-wall::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 50% 48%, rgba(17, 18, 16, 0.18) 0, rgba(17, 18, 16, 0.72) 40%, rgba(17, 18, 16, 0.93) 76%),
-        linear-gradient(180deg, rgba(17, 18, 16, 0.35), rgba(17, 18, 16, 0.65));
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-copy {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      max-width: 760px;
-      text-align: center;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-eyebrow {
-      margin: 0 0 18px;
-      color: var(--rb-lime);
-      font-family: var(--rb-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    #reelsbuddy-homepage-concept .rb-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0 0 18px;
-      color: #5e5b51;
-      font-family: var(--rb-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    #reelsbuddy-homepage-concept .rb-kicker::before {
-      content: '';
-      width: 18px;
-      height: 1px;
-      background: var(--rb-orange);
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero h1 {
-      margin: 0;
-      max-width: 760px;
-      font-size: 72px;
-      line-height: 0.98;
-      font-weight: 700;
-      letter-spacing: -0.065em;
-      text-wrap: balance;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-sub {
-      max-width: 565px;
-      margin: 22px 0 0;
-      color: #c9c9c1;
-      font-size: 16px;
-      line-height: 1.6;
-      text-wrap: balance;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 30px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 0 17px;
-      border: 1px solid transparent;
-      border-radius: 6px;
-      background: transparent;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-actions .rb-button {
-      position: relative;
-      padding: 0 38px;
-      text-align: center;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-actions .rb-button > .rb-icon {
-      position: absolute;
-      left: 15px;
-      top: 50%;
-      transform: translateY(-50%);
-    }
-
-    #reelsbuddy-homepage-concept .rb-button--primary {
-      background: var(--rb-orange);
-      border-color: var(--rb-orange);
-      color: #111210;
-    }
-
-    #reelsbuddy-homepage-concept .rb-button--primary:hover {
-      background: var(--rb-lime);
-      border-color: var(--rb-lime);
-    }
-
-    #reelsbuddy-homepage-concept .rb-button--dark {
-      background: var(--rb-ink);
-      border-color: var(--rb-ink);
-      color: #fff;
-    }
-
-    #reelsbuddy-homepage-concept .rb-button--dark:hover {
-      background: var(--rb-orange);
-      border-color: var(--rb-orange);
-      color: #111210;
-    }
-
-    #reelsbuddy-homepage-concept .rb-button--outline {
-      border-color: rgba(255, 255, 255, 0.26);
-      color: #fff;
-      background: rgba(17, 18, 16, 0.3);
-    }
-
-    #reelsbuddy-homepage-concept .rb-button--outline:hover {
-      border-color: #fff;
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    #reelsbuddy-homepage-concept .rb-icon {
-      width: 16px;
-      height: 16px;
-      flex: 0 0 16px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    #reelsbuddy-homepage-concept .rb-section {
-      padding: 92px 34px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-section-inner {
-      width: min(100%, 940px);
-      margin: 0 auto;
-    }
-
-    #reelsbuddy-homepage-concept .rb-section-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.75fr);
-      align-items: end;
-      gap: 48px;
-      margin-bottom: 38px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-section h2 {
-      max-width: 670px;
-      margin: 0;
-      font-size: 47px;
-      line-height: 1.03;
-      font-weight: 700;
-      letter-spacing: -0.055em;
-      text-wrap: balance;
-    }
-
-    #reelsbuddy-homepage-concept .rb-section-sub {
-      max-width: 350px;
-      margin: 0;
-      color: var(--rb-muted);
-      font-size: 15px;
-      line-height: 1.65;
-    }
-
-    #reelsbuddy-homepage-concept .rb-use-cases {
-      border-bottom: 1px solid var(--rb-line);
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-tab {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 38px;
-      padding: 0 32px;
-      border: 1px solid var(--rb-line);
-      border-radius: 999px;
-      background: transparent;
-      color: #47463f;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-tab > .rb-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-tab[aria-selected="true"] {
-      color: #fff;
-      background: var(--rb-ink);
-      border-color: var(--rb-ink);
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-stage {
-      display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      min-height: 430px;
-      overflow: hidden;
-      border: 1px solid var(--rb-line);
-      border-radius: 8px;
-      background: var(--rb-white);
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-stage[data-case="drama"] { --case-accent: #8ea8d8; }
-    #reelsbuddy-homepage-concept .rb-usecase-stage[data-case="brand"] { --case-accent: #ff5c35; }
-    #reelsbuddy-homepage-concept .rb-usecase-stage[data-case="product"] { --case-accent: #6da2ff; }
-    #reelsbuddy-homepage-concept .rb-usecase-stage[data-case="data"] { --case-accent: #b4d957; }
-    #reelsbuddy-homepage-concept .rb-usecase-stage[data-case="social"] { --case-accent: #f4cf55; }
-    #reelsbuddy-homepage-concept .rb-usecase-stage[data-case="science"] { --case-accent: #79dfd0; }
-
-    #reelsbuddy-homepage-concept .rb-usecase-copy {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 34px;
-      border-right: 1px solid var(--rb-line);
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-index {
-      color: var(--rb-muted);
-      font-family: var(--rb-mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-copy h3 {
-      max-width: 340px;
-      margin: 24px 0 10px;
-      font-size: 33px;
-      line-height: 1.05;
-      letter-spacing: -0.045em;
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-description {
-      max-width: 360px;
-      margin: 0;
-      color: var(--rb-muted);
-      font-size: 15px;
-      line-height: 1.65;
-    }
-
-    #reelsbuddy-homepage-concept .rb-brief-snippet {
-      max-width: 360px;
-      margin: 21px 0 0;
-      padding: 0 0 0 12px;
-      border-left: 2px solid var(--case-accent, var(--rb-orange));
-      color: #47463f;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    #reelsbuddy-homepage-concept .rb-brief-snippet span {
-      display: block;
-      margin-bottom: 4px;
-      color: var(--rb-muted);
-      font-family: var(--rb-mono);
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    #reelsbuddy-homepage-concept .rb-specs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 34px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-spec {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 8px;
-      border: 1px solid var(--rb-line);
-      border-radius: 4px;
-      color: #595850;
-      font-family: var(--rb-mono);
-      font-size: 10px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-visual-wrap {
-      position: relative;
-      display: grid;
-      place-items: center;
-      min-width: 0;
-      padding: 38px;
-      background: #e9e5dc;
-      background: color-mix(in srgb, var(--case-accent, var(--rb-orange)) 10%, #e9e5dc);
-      overflow: hidden;
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-visual-wrap::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(17, 18, 16, 0.14) 0.7px, transparent 0.7px);
-      background-size: 15px 15px;
-      opacity: 0.55;
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-frame {
-      position: relative;
-      z-index: 1;
-      width: min(100%, 470px);
-      aspect-ratio: 16 / 10;
-      border: 7px solid var(--case-accent, #111210);
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 18px 45px rgba(17, 18, 16, 0.2);
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-frame--vertical {
-      width: min(58%, 245px);
-      aspect-ratio: 9 / 14;
-    }
-
-    #reelsbuddy-homepage-concept .rb-video-chip {
-      position: absolute;
-      left: 10px;
-      top: 10px;
-      z-index: 4;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 7px;
-      border-radius: 4px;
-      background: rgba(17, 18, 16, 0.78);
-      color: #fff;
-      font-family: var(--rb-mono);
-      font-size: 10px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      backdrop-filter: blur(5px);
-    }
-
-    #reelsbuddy-homepage-concept .rb-video-chip .rb-icon {
-      width: 10px;
-      height: 10px;
-      flex-basis: 10px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-video-title {
-      position: absolute;
-      left: 18px;
-      right: 18px;
-      bottom: 56px;
-      z-index: 4;
-      color: #fff;
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.035em;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
-    }
-
-    #reelsbuddy-homepage-concept .rb-video-title small {
-      display: block;
-      margin-top: 5px;
-      color: rgba(255, 255, 255, 0.72);
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      text-shadow: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-thumb {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #222;
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-video {
-      display: block;
-      width: 100%;
-      height: 100%;
-      background: #0c0d0e;
-      object-fit: cover;
-    }
-
-    #reelsbuddy-homepage-concept .rb-thumb::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 36%, rgba(0, 0, 0, 0.66) 100%);
-    }
-
-    #reelsbuddy-homepage-concept .rb-thumb--brand {
-      background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0 25%, transparent 25% 100%),
-        linear-gradient(145deg, #20362b, #0d130f);
-    }
-
-    #reelsbuddy-homepage-concept .rb-bottle {
-      position: absolute;
-      left: 50%;
-      top: 42%;
-      width: 74px;
-      height: 118px;
-      transform: translate(-50%, -50%) rotate(3deg);
-      border-radius: 7px 7px 14px 14px;
-      background: linear-gradient(90deg, #7c775d 0%, #d4cfad 46%, #716b52 100%);
-      box-shadow: 0 24px 35px rgba(0, 0, 0, 0.45);
-    }
-
-    #reelsbuddy-homepage-concept .rb-bottle::before {
-      content: '';
-      position: absolute;
-      top: -32px;
-      left: 24px;
-      width: 27px;
-      height: 34px;
-      border-radius: 3px 3px 1px 1px;
-      background: #b6a970;
-      box-shadow: inset -8px 0 0 rgba(0, 0, 0, 0.12);
-    }
-
-    #reelsbuddy-homepage-concept .rb-bottle::after {
-      content: 'SOLACE';
-      position: absolute;
-      inset: 42px 8px auto;
-      padding: 16px 3px;
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      color: rgba(255, 255, 255, 0.8);
-      font-family: var(--rb-mono);
-      font-size: 9px;
-      letter-spacing: 0.12em;
-      text-align: center;
-    }
-
-    #reelsbuddy-homepage-concept .rb-thumb--product {
-      background: linear-gradient(145deg, #ff6c49, #d4381e);
-    }
-
-    #reelsbuddy-homepage-concept .rb-product-screen {
-      position: absolute;
-      left: 50%;
-      top: 48%;
-      width: 58%;
-      height: 70%;
-      transform: translate(-50%, -50%) rotate(-4deg);
-      border: 8px solid #131311;
-      border-radius: 22px;
-      background:
-        linear-gradient(#d7ff63 0 22%, transparent 22%),
-        linear-gradient(145deg, #f7f4eb, #c8c3b5);
-      box-shadow: 0 22px 48px rgba(60, 14, 4, 0.35);
-    }
-
-    #reelsbuddy-homepage-concept .rb-product-screen::before {
-      content: '';
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      top: 54px;
-      height: 9px;
-      border-radius: 2px;
-      background: #1b1b18;
-      box-shadow: 0 17px 0 #8d897e, 0 34px 0 #a8a398, 0 51px 0 #c0bbb0;
-    }
-
-    #reelsbuddy-homepage-concept .rb-product-screen::after {
-      content: '';
-      position: absolute;
-      left: 14px;
-      bottom: 14px;
-      width: 44%;
-      height: 28px;
-      border-radius: 4px;
-      background: #1b1b18;
-    }
-
-    #reelsbuddy-homepage-concept .rb-thumb--data {
-      background:
-        linear-gradient(160deg, rgba(255, 255, 255, 0.15), transparent 45%),
-        #557ee7;
-    }
-
-    #reelsbuddy-homepage-concept .rb-data-plot {
-      position: absolute;
-      left: 12%;
-      right: 10%;
-      top: 19%;
-      bottom: 26%;
-      display: flex;
-      align-items: flex-end;
-      gap: 7%;
-      border-left: 1px solid rgba(255, 255, 255, 0.55);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.55);
-    }
-
-    #reelsbuddy-homepage-concept .rb-data-plot span {
-      display: block;
-      flex: 1;
-      height: var(--bar, 50%);
-      background: #d7ff63;
-      border-radius: 2px 2px 0 0;
-    }
-
-    #reelsbuddy-homepage-concept .rb-data-plot span:nth-child(2n) {
-      background: #fffdf7;
-    }
-
-    #reelsbuddy-homepage-concept .rb-bar-26 { --bar: 26%; }
-    #reelsbuddy-homepage-concept .rb-bar-29 { --bar: 29%; }
-    #reelsbuddy-homepage-concept .rb-bar-32 { --bar: 32%; }
-    #reelsbuddy-homepage-concept .rb-bar-42 { --bar: 42%; }
-    #reelsbuddy-homepage-concept .rb-bar-44 { --bar: 44%; }
-    #reelsbuddy-homepage-concept .rb-bar-48 { --bar: 48%; }
-    #reelsbuddy-homepage-concept .rb-bar-57 { --bar: 57%; }
-    #reelsbuddy-homepage-concept .rb-bar-58 { --bar: 58%; }
-    #reelsbuddy-homepage-concept .rb-bar-66 { --bar: 66%; }
-    #reelsbuddy-homepage-concept .rb-bar-68 { --bar: 68%; }
-    #reelsbuddy-homepage-concept .rb-bar-72 { --bar: 72%; }
-    #reelsbuddy-homepage-concept .rb-bar-74 { --bar: 74%; }
-    #reelsbuddy-homepage-concept .rb-bar-82 { --bar: 82%; }
-    #reelsbuddy-homepage-concept .rb-bar-89 { --bar: 89%; }
-    #reelsbuddy-homepage-concept .rb-bar-91 { --bar: 91%; }
-
-    #reelsbuddy-homepage-concept .rb-thumb--social {
-      background: linear-gradient(155deg, #f8d653, #ff8c35);
-    }
-
-    #reelsbuddy-homepage-concept .rb-phone {
-      position: absolute;
-      left: 50%;
-      top: 48%;
-      width: 45%;
-      height: 79%;
-      transform: translate(-50%, -50%) rotate(5deg);
-      border: 7px solid #141412;
-      border-radius: 22px;
-      background: #111210;
-      box-shadow: 0 26px 46px rgba(75, 31, 0, 0.32);
-      overflow: hidden;
-    }
-
-    #reelsbuddy-homepage-concept .rb-phone::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 63% 38%, #d8b895 0 13%, transparent 13.4%),
-        radial-gradient(circle at 63% 58%, #22201e 0 20%, transparent 20.4%),
-        linear-gradient(135deg, #5f7a71, #2f3834);
-    }
-
-    #reelsbuddy-homepage-concept .rb-phone::after {
-      content: 'MAKE THE MOVE';
-      position: absolute;
-      left: 11px;
-      right: 11px;
-      bottom: 15px;
-      color: #fff;
-      font-size: 15px;
-      font-weight: 800;
-      line-height: 0.95;
-      letter-spacing: -0.04em;
-    }
-
-    #reelsbuddy-homepage-concept .rb-thumb--science {
-      background: linear-gradient(145deg, #89dfd2, #2d7774);
-    }
-
-    #reelsbuddy-homepage-concept .rb-orbit {
-      position: absolute;
-      left: 50%;
-      top: 47%;
-      width: 132px;
-      height: 132px;
-      transform: translate(-50%, -50%) rotate(-15deg);
-      border: 1px solid rgba(255, 255, 255, 0.62);
-      border-radius: 50%;
-    }
-
-    #reelsbuddy-homepage-concept .rb-orbit::before {
-      content: '';
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 67px;
-      height: 67px;
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      background: #203d3b;
-      box-shadow: inset -13px -9px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    #reelsbuddy-homepage-concept .rb-orbit::after {
-      content: '';
-      position: absolute;
-      inset: 25px -22px;
-      border: 1px solid rgba(215, 255, 99, 0.9);
-      border-radius: 50%;
-      transform: rotate(40deg);
-    }
-
-    #reelsbuddy-homepage-concept .rb-thumb--drama {
-      background:
-        linear-gradient(90deg, transparent 0 67%, rgba(255, 255, 255, 0.12) 67% 68%, transparent 68%),
-        linear-gradient(0deg, transparent 0 72%, rgba(255, 255, 255, 0.09) 72% 73%, transparent 73%),
-        linear-gradient(145deg, #263449, #0e131c 60%);
-    }
-
-    #reelsbuddy-homepage-concept .rb-drama-window {
-      position: absolute;
-      inset: 12% 18% 24% 18%;
-      border: 8px solid #0e131c;
-      background:
-        linear-gradient(90deg, transparent 49.2%, #0e131c 49.2% 50.8%, transparent 50.8%),
-        linear-gradient(0deg, transparent 49.2%, #0e131c 49.2% 50.8%, transparent 50.8%),
-        linear-gradient(160deg, #89a4bf, #d7b9aa 58%, #5d4e4c);
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45);
-    }
-
-    #reelsbuddy-homepage-concept .rb-drama-window::before,
-    #reelsbuddy-homepage-concept .rb-drama-window::after {
-      content: '';
-      position: absolute;
-      bottom: -18%;
-      width: 30%;
-      height: 66%;
-      border-radius: 50% 50% 0 0;
-      background: #111210;
-    }
-
-    #reelsbuddy-homepage-concept .rb-drama-window::before {
-      left: 17%;
-    }
-
-    #reelsbuddy-homepage-concept .rb-drama-window::after {
-      right: 16%;
-      transform: scale(0.92);
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-tile {
-      border-radius: 7px;
-      overflow: hidden;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-tile:nth-child(3n + 1) {
-      transform: translateY(-24px);
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-tile:nth-child(4n) {
-      transform: translateY(31px);
-    }
-
-    #reelsbuddy-homepage-concept .rb-workflow-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--rb-line);
-    }
-
-    #reelsbuddy-homepage-concept .rb-workflow-step {
-      position: relative;
-      min-height: 230px;
-      padding: 25px 20px 26px;
-      border-right: 1px solid var(--rb-line);
-      background: transparent;
-      text-align: left;
-      cursor: pointer;
-    }
-
-    #reelsbuddy-homepage-concept .rb-workflow-step:nth-child(1) {
-      --step-color: var(--rb-orange);
-    }
-
-    #reelsbuddy-homepage-concept .rb-workflow-step:nth-child(2) {
-      --step-color: var(--rb-blue);
-    }
-
-    #reelsbuddy-homepage-concept .rb-workflow-step:nth-child(3) {
-      --step-color: var(--rb-cyan);
-    }
-
-    #reelsbuddy-homepage-concept .rb-workflow-step:nth-child(4) {
-      --step-color: var(--rb-lime);
-    }
-
-    #reelsbuddy-homepage-concept .rb-workflow-step:last-child {
-      border-right: 0;
-    }
-
-    #reelsbuddy-homepage-concept .rb-workflow-step::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: -1px;
-      height: 3px;
-      background: var(--step-color, var(--rb-orange));
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 160ms ease;
-    }
-
-    #reelsbuddy-homepage-concept .rb-workflow-step[aria-pressed="true"]::before {
-      transform: scaleX(1);
-    }
-
-    #reelsbuddy-homepage-concept .rb-workflow-step:hover {
-      background: #f9f6ee;
-    }
-
-    #reelsbuddy-homepage-concept .rb-step-number {
-      color: var(--rb-muted);
-      font-family: var(--rb-mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-    }
-
-    #reelsbuddy-homepage-concept .rb-workflow-step-title {
-      display: block;
-      margin: 50px 0 8px;
-      font-size: 19px;
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-    }
-
-    #reelsbuddy-homepage-concept .rb-workflow-step p {
-      margin: 0;
-      color: var(--rb-muted);
-      font-size: 13px;
-      line-height: 1.55;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section {
-      padding: 92px 34px 104px;
-      background: #181816;
-      color: #fff;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-grid {
-      margin-bottom: 24px;
-      overflow: hidden;
-      border: 1px solid #3c3c37;
-      border-radius: 8px;
-      background: #22221f;
-      color: #fff;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-step {
-      display: flex;
-      min-height: 160px;
-      padding: 18px 16px;
-      align-items: flex-start;
-      border-color: #353530;
-      color: #fff;
-      flex-direction: column;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-step:hover {
-      background: #292925;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-step[aria-pressed="true"] {
-      background: #262622;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-step-number {
-      color: #999991;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-step-title {
-      margin: 20px 0 6px;
-      color: #f4f4ee;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-step p {
-      color: #a8a8a0;
-      font-size: 12px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-kicker {
-      color: #bdbdb5;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-kicker::before {
-      background: var(--rb-lime);
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section h2 {
-      color: #fff;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-section-sub {
-      color: #9d9d95;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-shell {
-      overflow: hidden;
-      border: 1px solid #3c3c37;
-      border-radius: 8px;
-      background: #22221f;
-      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.42);
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      min-height: 49px;
-      padding: 0 14px;
-      border-bottom: 1px solid #33332f;
-      background: #252522;
-    }
-
-    #reelsbuddy-homepage-concept .rb-window-dots {
-      display: flex;
-      gap: 6px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-window-dots span {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #5b5b55;
-    }
-
-    #reelsbuddy-homepage-concept .rb-window-dots span:first-child {
-      background: #ff7156;
-    }
-
-    #reelsbuddy-homepage-concept .rb-window-dots span:nth-child(2) {
-      background: #e5c44b;
-    }
-
-    #reelsbuddy-homepage-concept .rb-window-dots span:nth-child(3) {
-      background: #76bd84;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-project {
-      color: #bcbcb4;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-project > span + span {
-      margin-left: 7px;
-      color: #9b9b93;
-      font-family: var(--rb-mono);
-      font-size: 10px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-tools {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-tool {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      border: 1px solid #3d3d38;
-      border-radius: 5px;
-      background: #2d2d29;
-      color: #aaa9a1;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-body {
-      display: grid;
-      grid-template-columns: 150px minmax(0, 1fr) 218px;
-      min-height: 445px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-assets {
-      padding: 16px 11px;
-      border-right: 1px solid #353530;
-      background: #20201d;
-    }
-
-    #reelsbuddy-homepage-concept .rb-panel-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 13px;
-      color: #a0a099;
-      font-family: var(--rb-mono);
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    #reelsbuddy-homepage-concept .rb-asset-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-asset {
-      position: relative;
-      aspect-ratio: 1;
-      border-radius: 4px;
-      overflow: hidden;
-      background: #363630;
-    }
-
-    #reelsbuddy-homepage-concept .rb-asset--a {
-      background: linear-gradient(145deg, #567267, #17211e);
-    }
-
-    #reelsbuddy-homepage-concept .rb-asset--b {
-      background: linear-gradient(145deg, #dfcb9f, #735f3f);
-    }
-
-    #reelsbuddy-homepage-concept .rb-asset--c {
-      background: linear-gradient(145deg, #7495d7, #263755);
-    }
-
-    #reelsbuddy-homepage-concept .rb-asset--d {
-      background: linear-gradient(145deg, #ef7857, #822d24);
-    }
-
-    #reelsbuddy-homepage-concept .rb-asset--e {
-      background: linear-gradient(145deg, #72d0c2, #1e514e);
-    }
-
-    #reelsbuddy-homepage-concept .rb-asset--f {
-      background: linear-gradient(145deg, #e3dfcc, #8b866f);
-    }
-
-    #reelsbuddy-homepage-concept .rb-asset-add {
-      display: grid;
-      place-items: center;
-      aspect-ratio: 1;
-      border: 1px dashed #4a4a44;
-      border-radius: 4px;
-      color: #9a9a92;
-    }
-
-    #reelsbuddy-homepage-concept .rb-stage {
-      position: relative;
-      min-width: 0;
-      background: #171715;
-      overflow: hidden;
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-canvas {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      grid-template-rows: repeat(8, minmax(0, 1fr));
-      gap: 9px;
-      min-height: 445px;
-      padding: 20px;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 50% 45%, rgba(215, 255, 99, 0.055), transparent 38%),
-        radial-gradient(rgba(255, 255, 255, 0.13) 0.65px, transparent 0.65px),
-        #171715;
-      background-size: auto, 14px 14px, auto;
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-node {
-      position: relative;
-      z-index: 2;
-      min-width: 0;
-      overflow: hidden;
-      padding: 10px;
-      border: 1px solid #41413c;
-      border-radius: 5px;
-      background: #242420;
-      color: #d8d8d0;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-node--idea {
-      grid-area: 1 / 1 / 3 / 4;
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-node--script {
-      grid-area: 1 / 10 / 3 / 13;
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-node--refs {
-      grid-area: 7 / 1 / 9 / 4;
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-node--output {
-      grid-area: 7 / 10 / 9 / 13;
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-node--scene {
-      display: grid;
-      grid-area: 2 / 4 / 7 / 10;
-      place-items: center;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      box-shadow: none;
-      overflow: visible;
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-node-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      color: #999991;
-      font-family: var(--rb-mono);
-      font-size: 9px;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-node-head span:last-child {
-      color: #a0a098;
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-node-body {
-      display: block;
-      margin-top: 8px;
-      color: #c7c7bf;
-      font-size: 11px;
-      font-weight: 600;
-      line-height: 1.45;
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-node-body small {
-      display: block;
-      margin-top: 3px;
-      color: #82827a;
-      font-size: 9px;
-      font-weight: 500;
-      line-height: 1.35;
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-swatches {
-      display: flex;
-      gap: 4px;
-      margin-top: 8px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-swatches span {
-      display: block;
-      width: 22px;
-      height: 18px;
-      border-radius: 3px;
-      background: #4d7870;
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-swatches span:nth-child(2) {
-      background: #8f7652;
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-swatches span:nth-child(3) {
-      background: #586f9b;
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-preview {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      border: 1px solid #61615a;
-      border-radius: 4px;
-      background:
-        linear-gradient(150deg, rgba(255, 255, 255, 0.14), transparent 40%),
-        linear-gradient(145deg, #4d7870, #1a2624);
-      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.34), 0 0 0 2px rgba(215, 255, 99, 0.11);
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-preview::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 46%;
-      background:
-        radial-gradient(ellipse at 50% 10%, rgba(215, 255, 99, 0.23), transparent 40%),
-        linear-gradient(180deg, rgba(12, 19, 18, 0.05), rgba(9, 13, 13, 0.88));
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-selection {
-      position: absolute;
-      inset: -5px;
-      z-index: 3;
-      border: 1px solid rgba(215, 255, 99, 0.8);
-      border-radius: 5px;
-      pointer-events: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-selection::before,
-    #reelsbuddy-homepage-concept .rb-flow-selection::after {
-      content: '';
-      position: absolute;
-      width: 5px;
-      height: 5px;
-      background: var(--rb-lime);
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-selection::before {
-      left: -3px;
-      top: -3px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-selection::after {
-      right: -3px;
-      bottom: -3px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-scene-badge {
-      position: absolute;
-      right: 10px;
-      top: 10px;
-      z-index: 3;
-      padding: 4px 6px;
-      border-radius: 3px;
-      background: rgba(17, 18, 16, 0.72);
-      color: #c5c5bd;
-      font-family: var(--rb-mono);
-      font-size: 9px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-
-    #reelsbuddy-homepage-concept .rb-canvas-headline {
-      position: absolute;
-      left: 18px;
-      right: 18px;
-      top: 35%;
-      z-index: 2;
-      color: #fff;
-      font-size: 18px;
-      font-weight: 800;
-      line-height: 1.03;
-      letter-spacing: -0.05em;
-    }
-
-    #reelsbuddy-homepage-concept .rb-canvas-caption {
-      position: absolute;
-      left: 50%;
-      bottom: 16px;
-      z-index: 2;
-      padding: 5px 8px;
-      transform: translateX(-50%);
-      background: rgba(17, 18, 16, 0.86);
-      color: #fff;
-      font-family: var(--rb-mono);
-      font-size: 9px;
-      letter-spacing: 0.04em;
-    }
-
-    #reelsbuddy-homepage-concept .rb-canvas-tools {
-      position: absolute;
-      left: 50%;
-      bottom: 17px;
-      z-index: 4;
-      display: flex;
-      gap: 3px;
-      padding: 3px;
-      transform: translateX(-50%);
-      border: 1px solid #41413b;
-      border-radius: 5px;
-      background: #252521;
-    }
-
-    #reelsbuddy-homepage-concept .rb-canvas-tool {
-      display: grid;
-      place-items: center;
-      width: 24px;
-      height: 24px;
-      color: #a2a29a;
-    }
-
-    #reelsbuddy-homepage-concept .rb-canvas-tool .rb-icon {
-      width: 12px;
-      height: 12px;
-      flex-basis: 12px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-chat {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-width: 0;
-      padding: 14px 11px;
-      border-left: 1px solid #353530;
-      background: #252522;
-    }
-
-    #reelsbuddy-homepage-concept .rb-chat-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: #d0d0c8;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    #reelsbuddy-homepage-concept .rb-agent-mark {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-agent-mark span {
-      display: grid;
-      place-items: center;
-      width: 19px;
-      height: 19px;
-      border-radius: 5px;
-      background: var(--rb-lime);
-      color: #111210;
-      font-size: 9px;
-      font-weight: 800;
-    }
-
-    #reelsbuddy-homepage-concept .rb-agent-word {
-      font-style: normal;
-    }
-
-    #reelsbuddy-homepage-concept .rb-chat-message {
-      padding: 10px;
-      border: 1px solid #3a3a35;
-      border-radius: 5px;
-      background: #2b2b27;
-      color: #b6b6ae;
-      font-size: 11px;
-      line-height: 1.5;
-    }
-
-    #reelsbuddy-homepage-concept .rb-chat-message--user {
-      margin-left: 22px;
-      background: #33332e;
-    }
-
-    #reelsbuddy-homepage-concept .rb-chat-message strong {
-      color: #f4f4ee;
-      font-weight: 700;
-    }
-
-    #reelsbuddy-homepage-concept .rb-chat-action {
-      margin-top: auto;
-      padding: 10px;
-      border: 1px solid #41413b;
-      border-radius: 5px;
-      color: #999991;
-      font-size: 11px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-note-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-top: 21px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-note {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      color: #a8a8a0;
-      font-size: 12px;
-      line-height: 1.5;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-note .rb-icon {
-      margin-top: 2px;
-      color: var(--rb-lime);
-    }
-
-    #reelsbuddy-homepage-concept .rb-showcase {
-      border-bottom: 1px solid var(--rb-line);
-    }
-
-    #reelsbuddy-homepage-concept .rb-showcase-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr 0.85fr;
-      gap: 14px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-work-card {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      text-align: left;
-    }
-
-    #reelsbuddy-homepage-concept .rb-work-card-visual {
-      position: relative;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      border-radius: 8px;
-      border: 1px solid var(--rb-line);
-    }
-
-    #reelsbuddy-homepage-concept .rb-work-card:first-child .rb-work-card-visual {
-      aspect-ratio: 16 / 10;
-    }
-
-    #reelsbuddy-homepage-concept .rb-work-card-meta {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 2px 0;
-    }
-
-    #reelsbuddy-homepage-concept .rb-work-card h3 {
-      margin: 0;
-      font-size: 15px;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-    }
-
-    #reelsbuddy-homepage-concept .rb-work-card p {
-      margin: 4px 0 0;
-      color: var(--rb-muted);
-      font-size: 12px;
-      line-height: 1.45;
-    }
-
-    #reelsbuddy-homepage-concept .rb-ratio {
-      display: inline-flex;
-      align-items: center;
-      min-height: 22px;
-      padding: 0 7px;
-      border: 1px solid var(--rb-line);
-      border-radius: 4px;
-      color: var(--rb-muted);
-      font-family: var(--rb-mono);
-      font-size: 10px;
-      white-space: nowrap;
-    }
-
-    #reelsbuddy-homepage-concept .rb-play-chip {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      z-index: 4;
-      display: grid;
-      place-items: center;
-      width: 34px;
-      height: 34px;
-      border: 0;
-      border-radius: 50%;
-      background: rgba(255, 253, 247, 0.92);
-      color: #111210;
-      cursor: pointer;
-    }
-
-    #reelsbuddy-homepage-concept .rb-play-chip:hover {
-      background: var(--rb-orange);
-    }
-
-    #reelsbuddy-homepage-concept .rb-play-chip .rb-icon {
-      width: 13px;
-      height: 13px;
-      fill: currentColor;
-      transform: translateX(1px);
-    }
-
-    #reelsbuddy-homepage-concept .rb-cta-section {
-      position: relative;
-      overflow: hidden;
-      padding: 96px 34px 160px;
-      background: var(--rb-lime);
-    }
-
-    #reelsbuddy-homepage-concept .rb-cta-section::before {
-      content: 'RB';
-      position: absolute;
-      right: -26px;
-      bottom: -88px;
-      color: rgba(17, 18, 16, 0.075);
-      font-size: 300px;
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.1em;
-      pointer-events: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-cta-inner {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
-      width: min(100%, 940px);
-      margin: 0 auto;
-    }
-
-    #reelsbuddy-homepage-concept .rb-cta-inner h2 {
-      max-width: 600px;
-      margin: 0;
-      font-size: 61px;
-      line-height: 0.96;
-      letter-spacing: -0.06em;
-      text-wrap: balance;
-    }
-
-    #reelsbuddy-homepage-concept .rb-cta-panel {
-      width: 410px;
-      max-width: 100%;
-      flex: 0 0 410px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-cta-panel p {
-      margin: 0 0 17px;
-      color: rgba(17, 18, 16, 0.68);
-      font-size: 13px;
-      line-height: 1.55;
-    }
-
-    #reelsbuddy-homepage-concept .rb-cta-buttons {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 7px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-download-choice {
-      position: relative;
-      min-width: 0;
-    }
-
-    #reelsbuddy-homepage-concept .rb-cta-buttons .rb-button {
-      position: relative;
-      justify-content: center;
-      width: 100%;
-      padding: 0 14px;
-      background: var(--rb-ink);
-      border-color: var(--rb-ink);
-      color: #fff;
-      font-size: 13px;
-      line-height: 1.2;
-      text-align: center;
-    }
-
-    #reelsbuddy-homepage-concept .rb-cta-buttons .rb-button:hover {
-      background: var(--rb-white);
-      border-color: var(--rb-white);
-      color: var(--rb-ink);
-    }
-
-    #reelsbuddy-homepage-concept .rb-platform-label {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      min-width: 0;
-      padding: 0 26px;
-      line-height: 1.2;
-      text-align: center;
-    }
-
-    #reelsbuddy-homepage-concept .rb-platform-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      width: 17px;
-      height: 17px;
-      fill: currentColor;
-      stroke: none;
-      transform: translateY(-50%);
-    }
-
-    #reelsbuddy-homepage-concept .rb-download-chevron {
-      position: absolute;
-      right: 16px;
-      top: 50%;
-      width: 7px;
-      height: 7px;
-      border-right: 1.5px solid currentColor;
-      border-bottom: 1.5px solid currentColor;
-      transform: translateY(-50%) rotate(45deg);
-      transition: transform 160ms ease;
-    }
-
-    #reelsbuddy-homepage-concept .rb-download-trigger[aria-expanded="true"] .rb-download-chevron {
-      transform: translateY(-50%) rotate(225deg);
-    }
-
-    #reelsbuddy-homepage-concept .rb-cta-buttons > .rb-button > .rb-icon {
-      position: absolute;
-      right: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-    }
-
-    #reelsbuddy-homepage-concept .rb-download-menu {
-      position: absolute;
-      left: 0;
-      top: calc(100% + 7px);
-      z-index: 30;
-      width: min(300px, calc(100vw - 36px));
-      overflow: hidden;
-      border: 1px solid #3d3d37;
-      border-radius: 8px;
-      background: var(--rb-white);
-      box-shadow: 0 18px 45px rgba(17, 18, 16, 0.24);
-    }
-
-    #reelsbuddy-homepage-concept .rb-download-menu[hidden] {
-      display: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-download-option {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      width: 100%;
-      min-height: 62px;
-      padding: 11px 14px;
-      border: 0;
-      border-bottom: 1px solid var(--rb-line);
-      background: transparent;
-      color: var(--rb-ink);
-      text-align: left;
-      cursor: pointer;
-    }
-
-    #reelsbuddy-homepage-concept .rb-download-option:last-child {
-      border-bottom: 0;
-    }
-
-    #reelsbuddy-homepage-concept .rb-download-option:hover,
-    #reelsbuddy-homepage-concept .rb-download-option:focus-visible {
-      background: #ece8de;
-    }
-
-    #reelsbuddy-homepage-concept .rb-download-option-copy {
-      display: grid;
-      gap: 3px;
-      min-width: 0;
-    }
-
-    #reelsbuddy-homepage-concept .rb-download-option strong {
-      font-size: 13px;
-      line-height: 1.35;
-    }
-
-    #reelsbuddy-homepage-concept .rb-download-option small {
-      color: var(--rb-muted);
-      font-size: 11px;
-      line-height: 1.4;
-    }
-
-    #reelsbuddy-homepage-concept .rb-footer {
-      display: grid;
-      grid-template-columns: 1.1fr 0.55fr 1fr 0.55fr;
-      gap: 32px;
-      padding: 42px 34px;
-      background: #111210;
-      color: #fff;
-    }
-
-    #reelsbuddy-homepage-concept .rb-footer .rb-logo-mark {
-      width: 30px;
-      height: 30px;
-      font-size: 11px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-footer p {
-      max-width: 190px;
-      margin: 13px 0 0;
-      color: #8a8a82;
-      font-size: 12px;
-      line-height: 1.6;
-    }
-
-    #reelsbuddy-homepage-concept .rb-footer-col h3 {
-      margin: 0 0 12px;
-      color: #83837b;
-      font-family: var(--rb-mono);
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-    }
-
-    #reelsbuddy-homepage-concept .rb-footer-formats {
-      display: grid;
-      grid-template-columns: max-content max-content;
-      align-content: start;
-      column-gap: 32px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-footer-formats h3 {
-      grid-column: 1 / -1;
-    }
-
-    #reelsbuddy-homepage-concept .rb-footer-col button,
-    #reelsbuddy-homepage-concept .rb-footer-col a {
-      display: flex;
-      align-items: center;
-      min-height: 28px;
-      margin: 0 0 2px;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      color: #d1d1ca;
-      font-size: 12px;
-      line-height: 1.4;
-      text-align: left;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-footer-col button:hover,
-    #reelsbuddy-homepage-concept .rb-footer-col a:hover {
-      color: var(--rb-lime);
-    }
-
-    #reelsbuddy-homepage-concept :is(a, button, input):focus-visible {
-      outline: 2px solid var(--rb-orange);
-      outline-offset: 3px;
-    }
-
-    #reelsbuddy-homepage-concept :is(#formats, #studio, #showcase, #download) {
-      scroll-margin-top: 76px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-download-status {
-      position: fixed;
-      left: 50%;
-      bottom: 24px;
-      z-index: 40;
-      max-width: min(92vw, 420px);
-      padding: 11px 14px;
-      transform: translate(-50%, 18px);
-      border: 1px solid #3d3d37;
-      border-radius: 6px;
-      background: #242420;
-      color: #f4f4ee;
-      font-size: 12px;
-      line-height: 1.5;
-      text-align: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 160ms ease, transform 160ms ease;
-    }
-
-    #reelsbuddy-homepage-concept .rb-download-status.is-visible {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-
-    #reelsbuddy-homepage-concept .rb-fade {
-      animation: rbFade 420ms ease both;
-    }
-
-    @keyframes rbFade {
-      from {
-        opacity: 0.38;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    #reelsbuddy-homepage-concept[data-lang="zh"] .rb-hero h1 {
-      font-size: 66px;
-      line-height: 1.08;
-      letter-spacing: -0.045em;
-    }
-
-    #reelsbuddy-homepage-concept[data-lang="zh"] .rb-section h2 {
-      font-size: 44px;
-      line-height: 1.14;
-      letter-spacing: -0.04em;
-    }
-
-    #reelsbuddy-homepage-concept[data-lang="zh"] .rb-usecase-tab,
-    #reelsbuddy-homepage-concept[data-lang="zh"] .rb-button,
-    #reelsbuddy-homepage-concept[data-lang="zh"] .rb-workflow-step-title {
-      letter-spacing: 0;
-    }
-
-    #reelsbuddy-homepage-concept[data-lang="zh"] .rb-cta-inner h2 {
-      font-size: 56px;
-      line-height: 1.08;
-      letter-spacing: -0.04em;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      #reelsbuddy-homepage-concept .rb-fade {
-        animation: none;
-      }
-
-      #reelsbuddy-homepage-concept .rb-download-status,
-      .skip-link {
-        transition: none;
-      }
-    }
-
-    @media (max-width: 860px) {
-      #reelsbuddy-homepage-concept .rb-nav {
-        display: none;
-      }
-
-      #reelsbuddy-homepage-concept .rb-menu-button {
-        display: grid;
-      }
-
-      #reelsbuddy-homepage-concept .rb-header {
-        padding: 14px 18px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero {
-        min-height: 590px;
-        padding: 64px 22px 78px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-wall {
-        grid-template-columns: repeat(4, 1fr);
-        grid-auto-rows: 160px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero h1 {
-        font-size: 56px;
-      }
-
-      #reelsbuddy-homepage-concept[data-lang="zh"] .rb-hero h1 {
-        font-size: 50px;
-      }
-
-      #reelsbuddy-homepage-concept[data-lang="zh"] .rb-section h2 {
-        font-size: 39px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-section,
-      #reelsbuddy-homepage-concept .rb-editor-section {
-        padding: 72px 22px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-section-head {
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-section h2 {
-        font-size: 41px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-usecase-stage {
-        grid-template-columns: 1fr;
-      }
-
-      #reelsbuddy-homepage-concept .rb-usecase-copy {
-        border-right: 0;
-        border-bottom: 1px solid var(--rb-line);
-      }
-
-      #reelsbuddy-homepage-concept .rb-workflow-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      #reelsbuddy-homepage-concept .rb-workflow-step:nth-child(2) {
-        border-right: 0;
-      }
-
-      #reelsbuddy-homepage-concept .rb-workflow-step:nth-child(-n + 2) {
-        border-bottom: 1px solid var(--rb-line);
-      }
-
-      #reelsbuddy-homepage-concept .rb-editor-body {
-        grid-template-columns: 118px minmax(0, 1fr);
-      }
-
-      #reelsbuddy-homepage-concept .rb-chat {
-        display: none;
-      }
-
-      #reelsbuddy-homepage-concept .rb-editor-note-row {
-        grid-template-columns: 1fr;
-      }
-
-      #reelsbuddy-homepage-concept .rb-showcase-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      #reelsbuddy-homepage-concept .rb-work-card:first-child {
-        grid-column: 1 / -1;
-      }
-
-      #reelsbuddy-homepage-concept .rb-work-card:first-child .rb-work-card-visual {
-        aspect-ratio: 16 / 9;
-      }
-
-      #reelsbuddy-homepage-concept .rb-cta-inner {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 34px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-cta-inner h2 {
-        font-size: 53px;
-      }
-
-      #reelsbuddy-homepage-concept[data-lang="zh"] .rb-cta-inner h2 {
-        font-size: 48px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-cta-panel {
-        width: 100%;
-        flex-basis: auto;
-      }
-
-      #reelsbuddy-homepage-concept .rb-cta-buttons {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      #reelsbuddy-homepage-concept .rb-footer {
-        grid-template-columns: 0.85fr 1.2fr 0.85fr;
-      }
-
-      #reelsbuddy-homepage-concept .rb-footer > :first-child {
-        grid-column: 1 / -1;
-      }
-    }
-
-    @media (max-width: 560px) {
-      #reelsbuddy-homepage-concept .rb-header-actions .rb-download {
-        display: none;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero {
-        min-height: 620px;
-        padding-left: 18px;
-        padding-right: 18px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-wall {
-        grid-template-columns: repeat(3, 1fr);
-        grid-auto-rows: 142px;
-        opacity: 0.46;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero h1 {
-        font-size: 43px;
-        letter-spacing: -0.058em;
-      }
-
-      #reelsbuddy-homepage-concept[data-lang="zh"] .rb-hero h1 {
-        font-size: 38px;
-        line-height: 1.16;
-        letter-spacing: -0.035em;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-sub {
-        font-size: 14px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-actions {
-        width: 100%;
-        max-width: 310px;
-        flex-direction: column;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-actions .rb-button {
-        width: 100%;
-      }
-
-      #reelsbuddy-homepage-concept .rb-section,
-      #reelsbuddy-homepage-concept .rb-editor-section {
-        padding: 60px 18px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-section h2 {
-        font-size: 36px;
-      }
-
-      #reelsbuddy-homepage-concept[data-lang="zh"] .rb-section h2 {
-        font-size: 32px;
-        line-height: 1.2;
-      }
-
-      #reelsbuddy-homepage-concept .rb-usecase-copy {
-        padding: 25px 22px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-usecase-copy h3 {
-        font-size: 28px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-usecase-visual-wrap {
-        padding: 30px 20px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-workflow-grid {
-        grid-template-columns: 1fr;
-      }
-
-      #reelsbuddy-homepage-concept .rb-workflow-step {
-        min-height: 170px;
-        border-right: 0;
-        border-bottom: 1px solid var(--rb-line);
-      }
-
-      #reelsbuddy-homepage-concept .rb-workflow-step:nth-child(-n + 2) {
-        border-bottom: 1px solid var(--rb-line);
-      }
-
-      #reelsbuddy-homepage-concept .rb-workflow-step-title {
-        margin-top: 28px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-editor-body {
-        grid-template-columns: 1fr;
-        min-height: 360px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-assets {
-        display: none;
-      }
-
-      #reelsbuddy-homepage-concept .rb-flow-canvas {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        grid-template-rows: auto auto auto;
-        gap: 7px;
-        min-height: 0;
-        padding: 12px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-flow-node {
-        grid-area: auto;
-        padding: 8px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-flow-node--scene {
-        grid-area: auto;
-        grid-column: 1 / -1;
-        grid-row: 1;
-      }
-
-      #reelsbuddy-homepage-concept .rb-flow-node--idea {
-        grid-column: 1;
-        grid-row: 2;
-      }
-
-      #reelsbuddy-homepage-concept .rb-flow-node--script {
-        grid-column: 2;
-        grid-row: 2;
-      }
-
-      #reelsbuddy-homepage-concept .rb-flow-node--refs {
-        grid-column: 1;
-        grid-row: 3;
-      }
-
-      #reelsbuddy-homepage-concept .rb-flow-node--output {
-        grid-column: 2;
-        grid-row: 3;
-      }
-
-      #reelsbuddy-homepage-concept .rb-canvas-tools {
-        display: none;
-      }
-
-      #reelsbuddy-homepage-concept .rb-flow-preview {
-        width: min(100%, 300px);
-        margin: 0 auto;
-      }
-
-      #reelsbuddy-homepage-concept .rb-canvas-headline {
-        left: 14px;
-        right: 14px;
-        font-size: 16px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-editor-topbar {
-        padding: 0 9px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-editor-project span,
-      #reelsbuddy-homepage-concept .rb-editor-tool:nth-child(2) {
-        display: none;
-      }
-
-      #reelsbuddy-homepage-concept .rb-showcase-grid {
-        grid-template-columns: 1fr;
-      }
-
-      #reelsbuddy-homepage-concept .rb-work-card:first-child {
-        grid-column: auto;
-      }
-
-      #reelsbuddy-homepage-concept .rb-cta-section {
-        padding: 70px 18px 150px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-cta-inner h2 {
-        font-size: 43px;
-      }
-
-      #reelsbuddy-homepage-concept[data-lang="zh"] .rb-cta-inner h2 {
-        font-size: 38px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-cta-buttons {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      #reelsbuddy-homepage-concept .rb-cta-buttons .rb-button {
-        min-height: 48px;
-        padding: 6px 10px;
-        gap: 5px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-platform-label {
-        padding: 0 20px;
-        white-space: normal;
-      }
-
-      #reelsbuddy-homepage-concept .rb-cta-buttons > .rb-button > .rb-icon {
-        display: none;
-      }
-
-      #reelsbuddy-homepage-concept .rb-download-chevron {
-        right: 10px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-cta-buttons .rb-platform-icon {
-        left: 10px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-footer {
-        grid-template-columns: 1fr 1fr;
-        padding: 34px 18px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-footer-formats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 8px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-footer > :first-child {
-        grid-column: 1 / -1;
-      }
-
-      #reelsbuddy-homepage-concept .rb-footer-col:last-child {
-        grid-column: 1 / -1;
-      }
-    }
-
-    /* Cut Room refinement: one footage-led composition, one signal color. */
-    @font-face {
-      font-family: 'Noto Sans SC';
-      src: url('./assets/noto-sans-sc-subset.woff2') format('woff2');
-      font-style: normal;
-      font-weight: 400 800;
-      font-display: swap;
-    }
-
-    html {
-      background: #0c0d0e;
-    }
-
-    body {
-      background: #0c0d0e;
-    }
-
-    .skip-link {
-      background: #f5f3ed;
-      color: #0c0d0e;
-    }
-
-    #reelsbuddy-homepage-concept {
-      --rb-ink: #0c0d0e;
-      --rb-paper: #e9e7e1;
-      --rb-white: #f8f6f0;
-      --rb-orange: #e64b35;
-      --rb-lime: #f8f6f0;
-      --rb-blue: #718085;
-      --rb-cyan: #879194;
-      --rb-yellow: #a99b7b;
-      --rb-signal: #e64b35;
-      --rb-slate: #737d80;
-      --rb-muted: #4f5759;
-      --rb-line: rgba(12, 13, 14, 0.16);
-      --rb-border-subtle: #454d4f;
-      --rb-border-strong: #596164;
-      --rb-footer-heading: #9aa1a3;
-      --rb-focus: #d7ff63;
-      --rb-mono: 'Manrope', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-      --rb-sans: 'Manrope', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-      background: var(--rb-paper);
-      letter-spacing: 0;
-      font-feature-settings: 'kern' 1, 'liga' 1, 'tnum' 1;
-    }
-
-    #reelsbuddy-homepage-concept ::selection {
-      background: var(--rb-signal);
-      color: var(--rb-ink);
-    }
-
-    #reelsbuddy-homepage-concept :where(*) {
-      letter-spacing: 0 !important;
-    }
-
-    #reelsbuddy-homepage-concept .rb-page {
-      background: var(--rb-paper);
-    }
-
-    #reelsbuddy-homepage-concept .rb-header {
-      top: 0;
-      min-height: 66px;
-      padding: 10px 32px;
-      border-bottom-color: #2c3032;
-      background: #0c0d0e;
-      transition: top 180ms ease;
-    }
-
-    #reelsbuddy-homepage-concept .rb-logo {
-      gap: 0;
-      min-height: 44px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-logo-copy {
-      gap: 4px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-logo-name {
-      color: #f8f6f0;
-      font-size: 18px;
-      font-weight: 750;
-    }
-
-    #reelsbuddy-homepage-concept .rb-logo-by {
-      color: #91989a;
-      font-family: var(--rb-sans);
-      font-size: 11px;
-      font-weight: 500;
-      text-transform: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-nav {
-      gap: 8px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-nav a {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 40px;
-      padding: 0 12px;
-      color: #aeb3b4;
-      font-size: 14px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-nav a::after {
-      content: '';
-      position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 5px;
-      height: 1px;
-      background: var(--rb-signal);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 160ms ease;
-    }
-
-    #reelsbuddy-homepage-concept .rb-nav a:hover::after,
-    #reelsbuddy-homepage-concept .rb-nav a[aria-current]::after {
-      transform: scaleX(1);
-    }
-
-    #reelsbuddy-homepage-concept .rb-lang-switch {
-      border-color: #3b4042;
-      border-radius: 3px;
-      background: #141617;
-    }
-
-    #reelsbuddy-homepage-concept .rb-lang-switch button {
-      min-width: 40px;
-      min-height: 40px;
-      padding: 0 8px;
-      border-radius: 2px;
-      color: #92999b;
-      font-family: var(--rb-sans);
-      font-size: 12px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-lang-switch button[aria-pressed="true"] {
-      background: #f8f6f0;
-      color: #0c0d0e;
-    }
-
-    #reelsbuddy-homepage-concept .rb-download {
-      position: relative;
-      min-height: 44px;
-      padding: 0 37px;
-      border-color: #f8f6f0;
-      border-radius: 3px;
-      background: #f8f6f0;
-      color: #0c0d0e;
-      font-size: 14px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-download > .rb-icon {
-      position: absolute;
-      right: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-    }
-
-    #reelsbuddy-homepage-concept .rb-download:hover {
-      border-color: var(--rb-focus);
-      background: var(--rb-focus);
-      color: #0c0d0e;
-    }
-
-    #reelsbuddy-homepage-concept .rb-menu-button {
-      width: 44px;
-      height: 44px;
-      border-color: #3b4042;
-      border-radius: 3px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-mobile-nav {
-      background: #0c0d0e;
-      border-bottom-color: #303436;
-    }
-
-    #reelsbuddy-homepage-concept .rb-mobile-nav.is-open {
-      position: sticky;
-      top: 66px;
-      z-index: 19;
-    }
-
-    #reelsbuddy-homepage-concept .rb-mobile-nav a {
-      min-height: 48px;
-      padding: 14px 12px;
-      border-bottom-color: #292d2f;
-      color: #d5d7d6;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero {
-      display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(460px, 1.08fr);
-      align-items: center;
-      justify-items: stretch;
-      gap: 72px;
-      min-height: 690px;
-      padding: 76px max(32px, calc((100vw - 1160px) / 2)) 90px;
-      overflow: hidden;
-      background: #0c0d0e;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-copy {
-      align-items: flex-start;
-      justify-self: start;
-      max-width: 610px;
-      text-align: left;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero h1 {
-      max-width: 600px;
-      color: #f8f6f0;
-      font-size: 72px;
-      line-height: 0.96;
-      font-weight: 750;
-      text-wrap: balance;
-    }
-
-    #reelsbuddy-homepage-concept[data-lang="zh"] .rb-hero h1 {
-      max-width: 600px;
-      font-size: 62px;
-      line-height: 1.08;
-      font-weight: 700;
-      text-wrap: nowrap;
-      white-space: nowrap;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-sub {
-      max-width: 500px;
-      margin-top: 24px;
-      color: #bfc3c3;
-      font-size: 17px;
-      line-height: 1.58;
-      text-wrap: pretty;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-actions {
-      align-items: flex-start;
-      flex-direction: column;
-      justify-content: flex-start;
-      gap: 12px;
-      margin-top: 31px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-actions .rb-button {
-      min-height: 48px;
-      padding: 0 22px;
-      text-align: center;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-downloads {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      width: min(100%, 520px);
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-actions .rb-hero-download {
-      position: relative;
-      width: 100%;
-      min-height: 52px;
-      padding: 0 38px;
-      border-color: #f8f6f0;
-      background: #f8f6f0;
-      color: #0c0d0e;
-      font-weight: 750;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-actions .rb-hero-download:hover {
-      border-color: var(--rb-focus);
-      background: var(--rb-focus);
-      color: #0c0d0e;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-actions .rb-hero-download > .rb-icon {
-      position: absolute;
-      right: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-download .rb-platform-label {
-      width: 100%;
-      padding: 0 18px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-demo-link {
-      display: inline-flex;
-      align-items: center;
-      align-self: center;
-      min-height: 30px;
-      border-bottom: 1px solid #596164;
-      color: #bfc3c3;
-      font-size: 14px;
-      font-weight: 650;
-      text-decoration: none;
-      transition: border-color 160ms ease, color 160ms ease;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-demo-link:hover {
-      border-color: var(--rb-focus);
-      color: #f8f6f0;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-actions .rb-button--primary {
-      padding: 0 38px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-actions .rb-button--primary > .rb-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-    }
-
-    #reelsbuddy-homepage-concept .rb-button {
-      border-radius: 3px;
-      font-size: 14px;
-      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
-    }
-
-    #reelsbuddy-homepage-concept .rb-button--primary {
-      border-color: var(--rb-signal);
-      background: var(--rb-signal);
-      color: #0c0d0e;
-    }
-
-    #reelsbuddy-homepage-concept .rb-button--primary:hover {
-      border-color: var(--rb-focus);
-      background: var(--rb-focus);
-      color: #0c0d0e;
-    }
-
-    #reelsbuddy-homepage-concept .rb-button--outline {
-      border-color: #484e50;
-      background: transparent;
-      color: #f8f6f0;
-    }
-
-    #reelsbuddy-homepage-concept .rb-button--outline:hover {
-      border-color: var(--rb-focus);
-      background: #17191a;
-      color: var(--rb-focus);
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-proof {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0;
-      width: 100%;
-      margin: 34px 0 0;
-      padding: 17px 0 0;
-      border-top: 1px solid var(--rb-border-subtle);
-      color: #9ba1a2;
-      font-size: 13px;
-      line-height: 1.45;
-      list-style: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-proof li {
-      padding: 0 18px;
-      border-left: 1px solid var(--rb-border-subtle);
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-proof li:first-child {
-      padding-left: 0;
-      border-left: 0;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-visual {
-      position: relative;
-      min-width: 0;
-      width: 100%;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-wall {
-      position: relative;
-      inset: auto;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      grid-template-rows: repeat(4, minmax(0, 1fr));
-      grid-auto-flow: dense;
-      gap: 6px;
-      width: 100%;
-      min-height: 0;
-      aspect-ratio: 1.14 / 1;
-      padding: 7px;
-      overflow: hidden;
-      transform: none;
-      border: 1px solid #34383a;
-      border-radius: 4px;
-      background: #151718;
-      opacity: 1;
-      filter: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-wall::after {
-      display: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-wall.rb-hero-wall--video {
-      display: block;
-      aspect-ratio: 16 / 9;
-      padding: 0;
-      background: #0c0d0e;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-video {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border-radius: 2px;
-      background: #0c0d0e;
-      object-fit: cover;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-tile {
-      min-width: 0;
-      min-height: 0;
-      transform: none;
-      border: 0;
-      border-radius: 2px;
-      box-shadow: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-tile:nth-child(3n + 1),
-    #reelsbuddy-homepage-concept .rb-hero-tile:nth-child(4n) {
-      transform: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-tile:first-child {
-      grid-column: 1 / span 2;
-      grid-row: 1 / span 2;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-tile:last-child {
-      grid-column: 3 / span 2;
-      grid-row: 4;
-    }
-
-    #reelsbuddy-homepage-concept .rb-hero-visual-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 11px 2px 0;
-      color: #8f9698;
-      font-size: 11px;
-      line-height: 1.4;
-    }
-
-    #reelsbuddy-homepage-concept .rb-concept-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-rec-dot {
-      width: 6px;
-      height: 6px;
-      flex: 0 0 6px;
-      border-radius: 50%;
-      background: var(--rb-signal);
-    }
-
-    #reelsbuddy-homepage-concept .rb-ratio-meta {
-      font-variant-numeric: tabular-nums;
-    }
-
-    #reelsbuddy-homepage-concept .rb-section {
-      padding: 102px 32px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-section-inner {
-      width: min(100%, 1120px);
-    }
-
-    #reelsbuddy-homepage-concept .rb-section-head {
-      grid-template-columns: minmax(0, 1fr) minmax(260px, 350px);
-      align-items: end;
-      gap: 56px;
-      margin-bottom: 44px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-section h2 {
-      max-width: 760px;
-      color: var(--rb-ink);
-      font-size: 48px;
-      line-height: 1.02;
-      font-weight: 750;
-    }
-
-    #reelsbuddy-homepage-concept[data-lang="zh"] .rb-section h2 {
-      font-size: 48px;
-      line-height: 1.12;
-      font-weight: 700;
-    }
-
-    #reelsbuddy-homepage-concept .rb-section-sub {
-      max-width: 350px;
-      color: var(--rb-muted);
-      font-size: 16px;
-      line-height: 1.65;
-    }
-
-    #reelsbuddy-homepage-concept .rb-kicker {
-      display: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-use-cases {
-      border-bottom: 1px solid var(--rb-line);
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-tabs {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 0;
-      margin-bottom: 0;
-      overflow: hidden;
-      border: 1px solid #c8c5bd;
-      border-bottom: 0;
-      border-radius: 4px 4px 0 0;
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-tab {
-      position: static;
-      display: inline-flex;
-      justify-content: flex-start;
-      min-height: 56px;
-      padding: 0 16px;
-      border: 0;
-      border-right: 1px solid #ccc9c1;
-      border-radius: 0;
-      background: #e3e0d8;
-      color: #44494a;
-      font-size: 13px;
-      font-weight: 650;
-      text-align: left;
-      transition: background-color 150ms ease, color 150ms ease;
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-tab:last-child {
-      border-right: 0;
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-tab > .rb-icon {
-      position: static;
-      margin-right: 8px;
-      transform: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-tab:hover {
-      background: #ece9e2;
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-tab[aria-selected="true"] {
-      background: #0c0d0e;
-      box-shadow: inset 0 3px var(--rb-signal);
-      color: #f8f6f0;
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-stage,
-    #reelsbuddy-homepage-concept .rb-usecase-stage[data-case] {
-      --case-accent: var(--rb-signal);
-      grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
-      min-height: 500px;
-      border: 1px solid #24282a;
-      border-radius: 0 0 4px 4px;
-      background: #0e1011;
-      color: #f8f6f0;
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-copy {
-      justify-content: flex-start;
-      padding: 46px;
-      border-right-color: #303436;
-      background: #121415;
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-index {
-      color: #91989a;
-      font-family: var(--rb-sans);
-      font-size: 12px;
-      font-variant-numeric: tabular-nums;
-      text-transform: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-copy h3 {
-      max-width: 390px;
-      margin: 28px 0 14px;
-      color: #f8f6f0;
-      font-size: 42px;
-      line-height: 1.04;
-      font-weight: 720;
-    }
-
-    #reelsbuddy-homepage-concept[data-lang="zh"] .rb-usecase-copy h3 {
-      font-size: 38px;
-      line-height: 1.16;
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-description {
-      max-width: 390px;
-      color: #b8bdbc;
-      font-size: 16px;
-      line-height: 1.68;
-    }
-
-    #reelsbuddy-homepage-concept .rb-brief-snippet {
-      max-width: 390px;
-      margin-top: 26px;
-      padding: 13px 15px;
-      border: 0;
-      border-left: 2px solid var(--rb-signal);
-      background: #1a1c1d;
-      color: #c8cbc9;
-      font-size: 14px;
-      line-height: 1.62;
-    }
-
-    #reelsbuddy-homepage-concept .rb-brief-snippet span {
-      margin-bottom: 5px;
-      color: #858d8f;
-      font-family: var(--rb-sans);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-specs {
-      gap: 6px;
-      margin-top: auto;
-      padding-top: 34px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-spec {
-      min-height: 28px;
-      padding: 5px 9px;
-      border-color: #3b4042;
-      border-radius: 2px;
-      color: #aeb4b5;
-      font-family: var(--rb-sans);
-      font-size: 11px;
-      font-variant-numeric: tabular-nums;
-      text-transform: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-visual-wrap {
-      padding: 40px;
-      background-color: #0b0c0d;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-visual-wrap::before {
-      display: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-frame {
-      width: min(100%, 510px);
-      border: 1px solid #646b6d;
-      border-radius: 3px;
-      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.46);
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-frame--vertical {
-      width: min(58%, 270px);
-      aspect-ratio: 9 / 14;
-    }
-
-    #reelsbuddy-homepage-concept .rb-video-chip {
-      border-radius: 2px;
-      background: rgba(12, 13, 14, 0.88);
-      font-family: var(--rb-sans);
-      font-variant-numeric: tabular-nums;
-      text-transform: none;
-      backdrop-filter: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-video-controls {
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 8px;
-      z-index: 5;
-      display: grid;
-      grid-template-columns: 28px minmax(0, 1fr) auto 28px;
-      align-items: center;
-      gap: 8px;
-      min-height: 40px;
-      padding: 6px 8px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 2px;
-      background: rgba(12, 13, 14, 0.88);
-      color: #f8f6f0;
-    }
-
-    #reelsbuddy-homepage-concept .rb-video-toggle,
-    #reelsbuddy-homepage-concept .rb-video-mute {
-      display: grid;
-      place-items: center;
-      width: 28px;
-      height: 28px;
-      padding: 0;
-      border: 0;
-      border-radius: 2px;
-      background: transparent;
-      color: #f8f6f0;
-      cursor: pointer;
-    }
-
-    #reelsbuddy-homepage-concept .rb-video-toggle:hover,
-    #reelsbuddy-homepage-concept .rb-video-mute:hover {
-      background: var(--rb-focus);
-      color: #0c0d0e;
-    }
-
-    #reelsbuddy-homepage-concept .rb-video-toggle .rb-icon {
-      width: 14px;
-      height: 14px;
-      fill: currentColor;
-      stroke: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-video-mute .rb-icon {
-      width: 14px;
-      height: 14px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-    }
-
-    #reelsbuddy-homepage-concept .rb-video-progress {
-      width: 100%;
-      height: 20px;
-      margin: 0;
-      appearance: none;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    #reelsbuddy-homepage-concept .rb-video-progress::-webkit-slider-runnable-track {
-      height: 3px;
-      border-radius: 99px;
-      background: linear-gradient(
-        90deg,
-        var(--rb-focus) 0 var(--rb-video-progress, 0%),
-        rgba(255, 255, 255, 0.34) var(--rb-video-progress, 0%) 100%
-      );
-    }
-
-    #reelsbuddy-homepage-concept .rb-video-progress::-webkit-slider-thumb {
-      width: 10px;
-      height: 10px;
-      margin-top: -3.5px;
-      appearance: none;
-      border: 2px solid #0c0d0e;
-      border-radius: 50%;
-      background: #f8f6f0;
-      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4);
-    }
-
-    #reelsbuddy-homepage-concept .rb-video-progress::-moz-range-track {
-      height: 3px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.34);
-    }
-
-    #reelsbuddy-homepage-concept .rb-video-progress::-moz-range-progress {
-      height: 3px;
-      border-radius: 99px;
-      background: var(--rb-focus);
-    }
-
-    #reelsbuddy-homepage-concept .rb-video-progress::-moz-range-thumb {
-      width: 8px;
-      height: 8px;
-      border: 2px solid #0c0d0e;
-      border-radius: 50%;
-      background: #f8f6f0;
-    }
-
-    #reelsbuddy-homepage-concept .rb-video-time {
-      color: #c9cdcd;
-      font-size: 10px;
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-      white-space: nowrap;
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-frame--vertical .rb-video-time {
-      display: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-usecase-frame--vertical .rb-video-controls {
-      grid-template-columns: 28px minmax(0, 1fr) 28px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-video-title small {
-      font-family: var(--rb-sans);
-      text-transform: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section {
-      padding: 102px 32px 110px;
-      background: #111314;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-section-head {
-      grid-template-columns: minmax(0, 1fr) minmax(280px, 390px);
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section h2 {
-      color: #f8f6f0;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-section-sub {
-      color: #a8adae;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-grid {
-      margin-bottom: 28px;
-      overflow: visible;
-      border: 0;
-      border-top: 1px solid var(--rb-border-subtle);
-      border-left: 2px solid var(--rb-border-strong);
-      border-right: 2px solid var(--rb-border-strong);
-      border-bottom: 1px solid var(--rb-border-subtle);
-      border-radius: 0;
-      background: transparent;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-step,
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-step:nth-child(1),
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-step:nth-child(2),
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-step:nth-child(3),
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-step:nth-child(4) {
-      --step-color: var(--rb-signal);
-      min-height: 176px;
-      padding: 22px 20px 24px;
-      border: 0;
-      border-right: 1px solid var(--rb-border-subtle);
-      background: transparent;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-step:last-child {
-      border-right: 0;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-step:hover,
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-step[aria-pressed="true"] {
-      background: #17191a;
-    }
-
-    #reelsbuddy-homepage-concept .rb-workflow-step::before {
-      top: auto;
-      bottom: -1px;
-      height: 2px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-step-number {
-      color: #8e9698;
-      font-family: var(--rb-sans);
-      font-size: 12px;
-      font-variant-numeric: tabular-nums;
-      text-transform: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-step-number {
-      color: #8e9698;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-step[aria-pressed="true"] .rb-step-number {
-      color: #f0a89d;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-step-title {
-      margin: 31px 0 8px;
-      color: #edeeec;
-      font-size: 20px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-step p {
-      color: #a7adae;
-      font-size: 14px;
-      line-height: 1.58;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-shell {
-      border-color: var(--rb-border-strong);
-      border-radius: 4px;
-      background: #181a1b;
-      box-shadow: 0 28px 76px rgba(0, 0, 0, 0.38);
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-topbar {
-      min-height: 50px;
-      border-bottom-color: var(--rb-border-subtle);
-      background: #1d2021;
-    }
-
-    #reelsbuddy-homepage-concept .rb-window-dots {
-      display: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-project {
-      color: #c3c7c7;
-      font-size: 13px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-project > span + span {
-      color: #92999b;
-      font-family: var(--rb-sans);
-      font-size: 11px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    #reelsbuddy-homepage-concept .rb-panel-label {
-      color: #92999b;
-      font-family: var(--rb-sans);
-      font-size: 11px;
-      text-transform: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-agent-mark span {
-      border-radius: 2px;
-      background: var(--rb-signal);
-      color: #0c0d0e;
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-node-head {
-      font-family: var(--rb-sans);
-      font-size: 10px;
-      text-transform: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-node-body {
-      font-size: 12px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-node-body small {
-      font-size: 10px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-preview {
-      border-color: #6e7678;
-      border-radius: 2px;
-      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.34), 0 0 0 2px rgba(230, 75, 53, 0.2);
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-selection {
-      border-color: rgba(230, 75, 53, 0.9);
-      border-radius: 2px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-flow-selection::before,
-    #reelsbuddy-homepage-concept .rb-flow-selection::after {
-      background: var(--rb-signal);
-    }
-
-    #reelsbuddy-homepage-concept .rb-scene-badge,
-    #reelsbuddy-homepage-concept .rb-canvas-caption {
-      border-radius: 2px;
-      font-family: var(--rb-sans);
-      font-size: 10px;
-      text-transform: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-chat-message,
-    #reelsbuddy-homepage-concept .rb-chat-action {
-      font-size: 12px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-editor-note .rb-icon {
-      color: var(--rb-signal);
-    }
-
-    #reelsbuddy-homepage-concept .rb-showcase {
-      border-bottom: 1px solid var(--rb-line);
-    }
-
-    #reelsbuddy-homepage-concept .rb-showcase .rb-section-head {
-      grid-template-columns: minmax(0, 1fr) minmax(280px, 390px);
-    }
-
-    #reelsbuddy-homepage-concept .rb-showcase-grid {
-      grid-template-columns: 1.2fr 0.78fr 0.96fr;
-      align-items: end;
-      gap: 22px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-work-card:nth-child(2) {
-      padding-top: 68px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-work-card:nth-child(3) {
-      padding-top: 24px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-work-card-visual,
-    #reelsbuddy-homepage-concept .rb-work-card:first-child .rb-work-card-visual {
-      aspect-ratio: 16 / 10;
-      border: 0;
-      border-radius: 3px;
-      background: #151718;
-    }
-
-    #reelsbuddy-homepage-concept .rb-work-card:nth-child(2) .rb-work-card-visual {
-      aspect-ratio: 4 / 5;
-    }
-
-    #reelsbuddy-homepage-concept .rb-work-card:nth-child(3) .rb-work-card-visual {
-      aspect-ratio: 16 / 9;
-    }
-
-    #reelsbuddy-homepage-concept .rb-concept-chip {
-      position: absolute;
-      right: 10px;
-      top: 10px;
-      z-index: 4;
-      display: inline-flex;
-      align-items: center;
-      min-height: 24px;
-      padding: 0 7px;
-      border-radius: 2px;
-      background: #f8f6f0;
-      color: #0c0d0e;
-      font-size: 10px;
-      font-weight: 650;
-      line-height: 1.2;
-    }
-
-    #reelsbuddy-homepage-concept .rb-work-card-meta {
-      padding: 13px 1px 0;
-      border-top: 1px solid #d6d2ca;
-    }
-
-    #reelsbuddy-homepage-concept .rb-work-card h3 {
-      color: var(--rb-ink);
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    #reelsbuddy-homepage-concept .rb-work-card p {
-      color: var(--rb-muted);
-      font-size: 12px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-ratio {
-      min-height: 24px;
-      border-color: #c6c2ba;
-      border-radius: 2px;
-      color: #5e6365;
-      font-family: var(--rb-sans);
-      font-size: 11px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    #reelsbuddy-homepage-concept .rb-play-chip {
-      width: 44px;
-      height: 44px;
-      border: 1px solid rgba(12, 13, 14, 0.18);
-      border-radius: 50%;
-      background: #f8f6f0;
-      color: #0c0d0e;
-      transition: background-color 150ms ease, color 150ms ease;
-    }
-
-    #reelsbuddy-homepage-concept .rb-play-chip:hover {
-      background: var(--rb-focus);
-      color: #0c0d0e;
-    }
-
-    #reelsbuddy-homepage-concept .rb-cta-section {
-      overflow: visible;
-      padding: 108px 32px 116px;
-      background: #0c0d0e;
-      color: #f8f6f0;
-    }
-
-    #reelsbuddy-homepage-concept .rb-cta-section::before {
-      display: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-cta-inner {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 410px;
-      align-items: end;
-      gap: 72px;
-      width: min(100%, 1120px);
-    }
-
-    #reelsbuddy-homepage-concept .rb-cta-inner h2 {
-      max-width: 650px;
-      color: #f8f6f0;
-      font-size: 64px;
-      line-height: 0.98;
-      font-weight: 740;
-    }
-
-    #reelsbuddy-homepage-concept[data-lang="zh"] .rb-cta-inner h2 {
-      font-size: 58px;
-      line-height: 1.08;
-    }
-
-    #reelsbuddy-homepage-concept .rb-cta-panel p {
-      max-width: 410px;
-      margin-bottom: 20px;
-      color: #aeb4b5;
-      font-size: 15px;
-      line-height: 1.6;
-    }
-
-    #reelsbuddy-homepage-concept .rb-cta-buttons {
-      gap: 8px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-cta-buttons .rb-button {
-      min-height: 48px;
-      border-color: #f8f6f0;
-      background: #f8f6f0;
-      color: #0c0d0e;
-      font-size: 14px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-cta-buttons .rb-button:hover {
-      border-color: var(--rb-focus);
-      background: var(--rb-focus);
-      color: #0c0d0e;
-    }
-
-    #reelsbuddy-homepage-concept .rb-download-menu {
-      border-color: #3c4143;
-      border-radius: 3px;
-      background: #f8f6f0;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.32);
-    }
-
-    #reelsbuddy-homepage-concept .rb-download-option:hover,
-    #reelsbuddy-homepage-concept .rb-download-option:focus-visible {
-      background: #e6e2da;
-    }
-
-    #reelsbuddy-homepage-concept .rb-footer {
-      grid-template-columns: 1.2fr repeat(3, 0.65fr);
-      gap: 40px;
-      padding: 48px max(32px, calc((100vw - 1160px) / 2));
-      border-top: 1px solid var(--rb-border-subtle);
-      background: #080909;
-    }
-
-    #reelsbuddy-homepage-concept .rb-footer p {
-      max-width: 250px;
-      color: #858c8e;
-      font-size: 13px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-footer-col h3 {
-      margin-bottom: 13px;
-      color: var(--rb-footer-heading);
-      font-family: var(--rb-sans);
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: none;
-    }
-
-    #reelsbuddy-homepage-concept .rb-footer-col button,
-    #reelsbuddy-homepage-concept .rb-footer-col a {
-      min-height: 32px;
-      color: #c9cdcd;
-      font-size: 13px;
-    }
-
-    #reelsbuddy-homepage-concept .rb-footer-col button:hover,
-    #reelsbuddy-homepage-concept .rb-footer-col a:hover {
-      color: #f8f6f0;
-    }
-
-    #reelsbuddy-homepage-concept .rb-fade {
-      animation: rbCutFade 240ms ease both;
-    }
-
-    @keyframes rbCutFade {
-      from { opacity: 0.55; }
-      to { opacity: 1; }
-    }
-
-    #reelsbuddy-homepage-concept :is(a, button, input):focus-visible {
-      outline: 2px solid var(--rb-signal);
-      outline-offset: 3px;
-    }
-
-    #reelsbuddy-homepage-concept :is(.rb-download, .rb-hero-download, .rb-download-trigger, .rb-cta-buttons > .rb-button):focus-visible,
-    #reelsbuddy-homepage-concept :is(.rb-download, .rb-hero-download, .rb-download-trigger, .rb-cta-buttons > .rb-button):focus {
-      outline: 2px solid var(--rb-focus);
-      outline-offset: 3px;
-    }
-
-    #reelsbuddy-homepage-concept :is(#top, #formats, #studio, #showcase, #download) {
-      scroll-margin-top: 76px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      #reelsbuddy-homepage-concept .rb-header,
-      #reelsbuddy-homepage-concept .rb-nav a::after,
-      #reelsbuddy-homepage-concept .rb-button,
-      #reelsbuddy-homepage-concept .rb-play-chip {
-        transition: none;
-      }
-
-      #reelsbuddy-homepage-concept .rb-fade {
-        animation: none;
-      }
-    }
-
-    @media (max-width: 980px) {
-      #reelsbuddy-homepage-concept .rb-hero {
-        grid-template-columns: 1fr;
-        gap: 46px;
-        min-height: 0;
-        padding: 64px 24px 78px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-copy {
-        max-width: 760px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero h1 {
-        max-width: 760px;
-        font-size: 62px;
-      }
-
-      #reelsbuddy-homepage-concept[data-lang="zh"] .rb-hero h1 {
-        max-width: 760px;
-        font-size: 54px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-wall {
-        aspect-ratio: 2.05 / 1;
-      }
-
-      #reelsbuddy-homepage-concept .rb-section-head,
-      #reelsbuddy-homepage-concept .rb-editor-section .rb-section-head,
-      #reelsbuddy-homepage-concept .rb-showcase .rb-section-head {
-        grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
-        gap: 38px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-usecase-tabs {
-        display: flex;
-        overflow-x: auto;
-        scrollbar-width: thin;
-      }
-
-      #reelsbuddy-homepage-concept .rb-usecase-tab {
-        flex: 0 0 auto;
-        min-width: max-content;
-      }
-
-      #reelsbuddy-homepage-concept .rb-usecase-stage,
-      #reelsbuddy-homepage-concept .rb-usecase-stage[data-case] {
-        min-height: 0;
-      }
-
-      #reelsbuddy-homepage-concept .rb-usecase-copy {
-        padding: 38px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-step:nth-child(2) {
-        border-right: 0;
-      }
-
-      #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-step:nth-child(-n + 2) {
-        border-bottom: 1px solid #303537;
-      }
-
-      #reelsbuddy-homepage-concept .rb-showcase-grid {
-        grid-template-columns: 1.2fr 0.8fr;
-      }
-
-      #reelsbuddy-homepage-concept .rb-work-card:first-child {
-        grid-column: 1 / -1;
-      }
-
-      #reelsbuddy-homepage-concept .rb-work-card:nth-child(2),
-      #reelsbuddy-homepage-concept .rb-work-card:nth-child(3) {
-        padding-top: 0;
-      }
-
-      #reelsbuddy-homepage-concept .rb-work-card:nth-child(2) .rb-work-card-visual,
-      #reelsbuddy-homepage-concept .rb-work-card:nth-child(3) .rb-work-card-visual {
-        aspect-ratio: 16 / 11;
-      }
-
-      #reelsbuddy-homepage-concept .rb-cta-inner {
-        grid-template-columns: minmax(0, 1fr) 360px;
-        gap: 42px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-cta-inner h2 {
-        font-size: 52px;
-      }
-
-      #reelsbuddy-homepage-concept[data-lang="zh"] .rb-cta-inner h2 {
-        font-size: 48px;
-      }
-    }
-
-    @media (max-width: 860px) {
-      #reelsbuddy-homepage-concept .rb-header {
-        top: 0;
-        min-height: 66px;
-        padding: 10px 18px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-mobile-nav.is-open {
-        top: 66px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero {
-        padding: 56px 22px 68px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero h1 {
-        font-size: 56px;
-      }
-
-      #reelsbuddy-homepage-concept[data-lang="zh"] .rb-hero h1 {
-        font-size: 50px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-sub {
-        font-size: 16px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-section,
-      #reelsbuddy-homepage-concept .rb-editor-section {
-        padding: 80px 22px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-section-head,
-      #reelsbuddy-homepage-concept .rb-editor-section .rb-section-head,
-      #reelsbuddy-homepage-concept .rb-showcase .rb-section-head {
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-section h2 {
-        font-size: 43px;
-      }
-
-      #reelsbuddy-homepage-concept[data-lang="zh"] .rb-section h2 {
-        font-size: 39px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-usecase-stage,
-      #reelsbuddy-homepage-concept .rb-usecase-stage[data-case] {
-        grid-template-columns: 1fr;
-      }
-
-      #reelsbuddy-homepage-concept .rb-usecase-copy {
-        border-right: 0;
-        border-bottom: 1px solid #303436;
-      }
-
-      #reelsbuddy-homepage-concept .rb-usecase-visual-wrap {
-        min-height: 420px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-editor-body {
-        grid-template-columns: 118px minmax(0, 1fr);
-      }
-
-      #reelsbuddy-homepage-concept .rb-chat {
-        display: none;
-      }
-
-      #reelsbuddy-homepage-concept .rb-editor-note-row {
-        grid-template-columns: 1fr;
-      }
-
-      #reelsbuddy-homepage-concept .rb-cta-section {
-        padding: 84px 22px 92px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-cta-inner {
-        grid-template-columns: 1fr;
-        gap: 34px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-footer {
-        grid-template-columns: 0.9fr 1.15fr 0.85fr;
-        padding: 42px 22px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-footer > :first-child {
-        grid-column: 1 / -1;
-      }
-    }
-
-    @media (max-width: 560px) {
-      #reelsbuddy-homepage-concept .rb-header {
-        top: 0;
-        min-height: 66px;
-        padding: 10px 16px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-logo-name {
-        font-size: 17px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-lang-switch button {
-        min-width: 40px;
-        min-height: 40px;
-        padding: 0 6px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-menu-button {
-        width: 44px;
-        height: 44px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-mobile-nav.is-open {
-        top: 64px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero {
-        gap: 28px;
-        padding: 43px 18px 36px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero h1 {
-        font-size: 44px;
-        line-height: 1;
-      }
-
-      #reelsbuddy-homepage-concept[data-lang="zh"] .rb-hero h1 {
-        font-size: 38px;
-        line-height: 1.13;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-sub {
-        margin-top: 20px;
-        font-size: 15px;
-        line-height: 1.62;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-actions {
-        width: 100%;
-        max-width: none;
-        margin-top: 26px;
-        flex-direction: column;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-actions .rb-button {
-        width: 100%;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-downloads {
-        grid-template-columns: 1fr;
-        width: 100%;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-proof {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px 0;
-        margin-top: 28px;
-        padding-top: 15px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-proof li {
-        min-height: 28px;
-        padding: 0 10px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-proof li:nth-child(3) {
-        grid-column: 1 / -1;
-        padding-left: 0;
-        border-left: 0;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-wall {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        grid-template-rows: repeat(3, minmax(0, 1fr));
-        aspect-ratio: 1.62 / 1;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-tile:nth-child(n + 7) {
-        display: none;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-tile:first-child {
-        grid-column: 1 / span 2;
-        grid-row: 1 / span 2;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-visual-meta {
-        padding-top: 9px;
-        font-size: 10px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-section,
-      #reelsbuddy-homepage-concept .rb-editor-section {
-        padding: 70px 18px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-section h2 {
-        font-size: 36px;
-        line-height: 1.06;
-      }
-
-      #reelsbuddy-homepage-concept[data-lang="zh"] .rb-section h2 {
-        font-size: 32px;
-        line-height: 1.2;
-      }
-
-      #reelsbuddy-homepage-concept .rb-section-sub {
-        font-size: 15px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-usecase-tabs {
-        margin-right: -18px;
-        padding-right: 18px;
-        border-right: 0;
-        border-radius: 3px 0 0 0;
-      }
-
-      #reelsbuddy-homepage-concept .rb-usecase-tab {
-        min-height: 52px;
-        padding: 0 14px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-usecase-copy {
-        padding: 30px 24px 28px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-usecase-copy h3,
-      #reelsbuddy-homepage-concept[data-lang="zh"] .rb-usecase-copy h3 {
-        margin-top: 22px;
-        font-size: 31px;
-        line-height: 1.12;
-      }
-
-      #reelsbuddy-homepage-concept[data-lang="zh"] .rb-usecase-copy h3 {
-        font-size: 27px;
-        line-height: 1.2;
-        text-wrap: pretty;
-      }
-
-      #reelsbuddy-homepage-concept .rb-usecase-description {
-        font-size: 15px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-usecase-visual-wrap {
-        min-height: 340px;
-        padding: 28px 20px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-usecase-frame--vertical {
-        width: min(72%, 240px);
-      }
-
-      #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-grid {
-        grid-template-columns: 1fr;
-      }
-
-      #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-step:nth-child(n) {
-        min-height: 0;
-        padding: 20px 17px 22px;
-        border-right: 0;
-        border-bottom: 1px solid #303537;
-      }
-
-      #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-step:last-child {
-        border-bottom: 0;
-      }
-
-      #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-step-title {
-        margin-top: 18px;
-        font-size: 19px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-editor-section .rb-workflow-step p {
-        font-size: 14px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-editor-body {
-        grid-template-columns: 1fr;
-        min-height: 0;
-      }
-
-      #reelsbuddy-homepage-concept .rb-assets,
-      #reelsbuddy-homepage-concept .rb-chat {
-        display: none;
-      }
-
-      #reelsbuddy-homepage-concept .rb-flow-canvas {
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto auto;
-        gap: 8px;
-        min-height: 0;
-        padding: 12px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-flow-node--scene {
-        grid-column: 1 / -1;
-        grid-row: 1;
-      }
-
-      #reelsbuddy-homepage-concept .rb-flow-node--idea {
-        grid-column: 1;
-        grid-row: 2;
-      }
-
-      #reelsbuddy-homepage-concept .rb-flow-node--script {
-        grid-column: 2;
-        grid-row: 2;
-      }
-
-      #reelsbuddy-homepage-concept .rb-flow-node--refs,
-      #reelsbuddy-homepage-concept .rb-flow-node--output,
-      #reelsbuddy-homepage-concept .rb-canvas-tools {
-        display: none;
-      }
-
-      #reelsbuddy-homepage-concept .rb-flow-node {
-        padding: 11px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-flow-node-head {
-        font-size: 10px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-flow-node-body {
-        margin-top: 9px;
-        font-size: 12px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-flow-preview {
-        width: 100%;
-      }
-
-      #reelsbuddy-homepage-concept .rb-canvas-headline {
-        left: 16px;
-        right: 16px;
-        font-size: 20px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-showcase-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-work-card:first-child {
-        grid-column: auto;
-      }
-
-      #reelsbuddy-homepage-concept .rb-work-card:nth-child(2) .rb-work-card-visual,
-      #reelsbuddy-homepage-concept .rb-work-card:nth-child(3) .rb-work-card-visual {
-        aspect-ratio: 16 / 10;
-      }
-
-      #reelsbuddy-homepage-concept .rb-cta-section {
-        padding: 72px 18px 82px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-cta-inner h2 {
-        font-size: 43px;
-      }
-
-      #reelsbuddy-homepage-concept[data-lang="zh"] .rb-cta-inner h2 {
-        font-size: 38px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-cta-panel p {
-        font-size: 14px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-cta-buttons {
-        grid-template-columns: 1fr;
-      }
-
-      #reelsbuddy-homepage-concept .rb-cta-buttons .rb-button {
-        min-height: 50px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-footer {
-        grid-template-columns: 1fr 1fr;
-        gap: 30px 22px;
-        padding: 38px 18px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-footer-formats {
-        display: grid;
-        grid-template-columns: 1fr;
-        grid-column: 1 / -1;
-      }
-
-      #reelsbuddy-homepage-concept .rb-footer-col:last-child {
-        grid-column: auto;
-      }
-    }
-
-    @media (max-width: 350px) {
-      #reelsbuddy-homepage-concept .rb-hero {
-        gap: 20px;
-        padding: 28px 14px 20px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero h1 {
-        font-size: 38px;
-        line-height: 0.98;
-      }
-
-      #reelsbuddy-homepage-concept[data-lang="zh"] .rb-hero h1 {
-        font-size: 35px;
-        line-height: 1.1;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-sub {
-        margin-top: 18px;
-        font-size: 13px;
-        line-height: 1.5;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-actions {
-        gap: 6px;
-        margin-top: 20px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-actions .rb-button {
-        min-height: 44px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-proof {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 6px;
-        margin-top: 20px;
-        padding-top: 12px;
-        font-size: 10px;
-        line-height: 1.35;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-proof li,
-      #reelsbuddy-homepage-concept .rb-hero-proof li:first-child,
-      #reelsbuddy-homepage-concept .rb-hero-proof li:nth-child(3) {
-        min-height: 0;
-        padding: 0 5px;
-        border-left: 1px solid #34383a;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-proof li:first-child {
-        padding-left: 0;
-        border-left: 0;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-wall {
-        aspect-ratio: 2.2 / 1;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-visual-meta {
-        padding-top: 6px;
-        font-size: 9px;
-      }
-    }
-
-    @media (min-width: 981px) and (max-width: 1180px) {
-      #reelsbuddy-homepage-concept .rb-hero {
-        grid-template-columns: minmax(0, 1fr) minmax(400px, 0.9fr);
-        gap: 48px;
-        padding-left: 32px;
-        padding-right: 32px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero h1,
-      #reelsbuddy-homepage-concept[data-lang="zh"] .rb-hero h1 {
-        font-size: 54px;
-        line-height: 1.06;
-      }
-    }
-
-    @media (min-width: 1600px) {
-      #reelsbuddy-homepage-concept .rb-hero {
-        padding-left: max(32px, calc((100vw - 1200px) / 2));
-        padding-right: max(32px, calc((100vw - 1200px) / 2));
-      }
-
-      #reelsbuddy-homepage-concept .rb-section-inner,
-      #reelsbuddy-homepage-concept .rb-cta-inner {
-        width: min(100%, 1200px);
-      }
-
-      #reelsbuddy-homepage-concept .rb-footer {
-        padding-left: max(32px, calc((100vw - 1200px) / 2));
-        padding-right: max(32px, calc((100vw - 1200px) / 2));
-      }
-
-      #reelsbuddy-homepage-concept[data-lang="zh"] .rb-hero h1 {
-        font-size: 64px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-hero-sub {
-        font-size: 18px;
-      }
-
-      #reelsbuddy-homepage-concept .rb-cta-inner h2 {
-        font-size: 60px;
-      }
-    }
+.rb-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  color: currentColor;
+  pointer-events: none;
+}
+
+/* Header */
+
+.rb-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--po-studio-grey);
+  border-bottom: 1px solid rgba(37, 40, 42, 0.18);
+}
+
+.rb-header-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 32px;
+  width: min(calc(100% - (var(--rb-gutter) * 2)), var(--rb-max));
+  min-height: 84px;
+  margin: 0 auto;
+}
+
+.rb-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+  color: var(--po-anthracite);
+  text-decoration: none;
+}
+
+.rb-brand-parent {
+  flex: 0 0 auto;
+  width: 154px;
+  height: auto;
+}
+
+.rb-brand-rule {
+  width: 1px;
+  height: 30px;
+  background: rgba(37, 40, 42, 0.34);
+}
+
+.rb-brand-product {
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.rb-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+}
+
+.rb-nav a {
+  position: relative;
+  padding: 10px 0;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.rb-nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  left: 0;
+  height: 2px;
+  background: var(--po-anthracite);
+  content: '';
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.rb-nav a:hover::after,
+.rb-nav a[aria-current='location']::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.rb-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.rb-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 6px 6px 6px 20px;
+  border: 1px solid var(--po-anthracite);
+  border-radius: 999px;
+  background: var(--po-anthracite);
+  color: var(--po-white);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.rb-button:hover {
+  transform: translateY(-1px);
+}
+
+.rb-button--compact {
+  min-height: 44px;
+  padding: 5px 5px 5px 16px;
+  font-size: 14px;
+}
+
+.rb-button-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--po-white);
+  color: var(--po-anthracite);
+}
+
+.rb-button--compact .rb-button-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.rb-button-icon .rb-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.rb-button--outline,
+.rb-button--light-outline {
+  background: transparent;
+  color: var(--po-anthracite);
+}
+
+.rb-button--outline .rb-button-icon,
+.rb-button--light-outline .rb-button-icon {
+  background: var(--po-anthracite);
+  color: var(--po-white);
+}
+
+.rb-menu-button {
+  display: none;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--po-anthracite);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.rb-menu-button .rb-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.rb-mobile-nav {
+  display: none;
+}
+
+/* Download menus */
+
+.rb-download-choice {
+  position: relative;
+}
+
+.rb-download-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 120;
+  width: min(310px, calc(100vw - 40px));
+  padding: 8px;
+  border: 1px solid var(--po-anthracite);
+  border-radius: 24px;
+  background: var(--po-white);
+  color: var(--po-anthracite);
+}
+
+.rb-download-menu[hidden] {
+  display: none;
+}
+
+.rb-download-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 13px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.rb-download-option:hover {
+  background: var(--po-light-grey);
+}
+
+.rb-download-option strong,
+.rb-download-option small {
+  display: block;
+}
+
+.rb-download-option strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.rb-download-option small {
+  margin-top: 3px;
+  color: rgba(37, 40, 42, 0.68);
+  font-size: 13px;
+}
+
+.rb-download-option .rb-icon {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+}
+
+.rb-download-menu--dark {
+  border-color: var(--po-white);
+  background: var(--po-anthracite);
+  color: var(--po-light-grey);
+}
+
+.rb-download-menu--dark .rb-download-option:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.rb-download-menu--dark .rb-download-option small {
+  color: rgba(242, 242, 240, 0.72);
+}
+
+/* Hero */
+
+.rb-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  align-items: stretch;
+  min-height: 720px;
+  background: var(--po-studio-grey);
+}
+
+.rb-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(72px, 7.5vw, 118px) 48px clamp(64px, 7vw, 104px) max(var(--rb-gutter), calc((100vw - var(--rb-max)) / 2));
+}
+
+.rb-hero h1 {
+  max-width: 760px;
+  margin: 0;
+  font-family: 'Playsout', sans-serif;
+  font-size: clamp(60px, 6.1vw, 88px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.rb-hero-sub {
+  max-width: 590px;
+  margin: 30px 0 0;
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.5;
+}
+
+.rb-hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  margin-top: 36px;
+}
+
+.rb-hero-downloads,
+.rb-final-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.rb-text-link {
+  padding: 4px 0;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.rb-hero-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 30px;
+  max-width: 600px;
+  margin: 46px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid rgba(37, 40, 42, 0.24);
+  list-style: none;
+}
+
+.rb-hero-proof li {
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.3;
+}
+
+.rb-hero-visual {
+  display: grid;
+  padding: clamp(24px, 3vw, 44px);
+  align-content: center;
+  min-width: 0;
+  min-height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--po-studio-grey);
+}
+
+.rb-hero-video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* Shared section layout */
+
+.rb-section {
+  scroll-margin-top: 84px;
+  padding: clamp(88px, 9vw, 132px) 0;
+}
+
+.rb-section-inner {
+  width: min(calc(100% - (var(--rb-gutter) * 2)), var(--rb-max));
+  margin: 0 auto;
+}
+
+.rb-section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+  align-items: end;
+  gap: clamp(36px, 6vw, 88px);
+  margin-bottom: clamp(44px, 5vw, 64px);
+}
+
+.rb-section-head h2 {
+  max-width: 800px;
+  margin: 0;
+  font-family: 'Playsout', sans-serif;
+  font-size: clamp(44px, 4.8vw, 66px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+
+.rb-section-head p {
+  max-width: 570px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+/* Formats */
+
+.rb-formats {
+  background: var(--po-white);
+}
+
+.rb-usecase-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-bottom: clamp(48px, 6vw, 72px);
+  border-top: 1px solid rgba(37, 40, 42, 0.24);
+  border-bottom: 1px solid rgba(37, 40, 42, 0.24);
+}
+
+.rb-usecase-tab {
+  min-height: 64px;
+  margin-bottom: -1px;
+  padding: 18px 12px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: rgba(37, 40, 42, 0.68);
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.rb-usecase-tab:hover {
+  color: var(--po-anthracite);
+}
+
+.rb-usecase-tab[aria-selected='true'] {
+  border-bottom-color: var(--po-anthracite);
+  color: var(--po-anthracite);
+  font-weight: 650;
+}
+
+.rb-usecase-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 96px);
+}
+
+.rb-usecase-copy h3 {
+  max-width: 620px;
+  margin: 0;
+  font-family: 'Playsout', sans-serif;
+  font-size: clamp(38px, 4.1vw, 58px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+.rb-usecase-description {
+  max-width: 570px;
+  margin: 24px 0 0;
+  font-size: 18px;
+  line-height: 1.62;
+}
+
+.rb-brief {
+  display: grid;
+  gap: 6px;
+  max-width: 540px;
+  margin: 30px 0 0;
+  padding: 3px 0 3px 20px;
+  border-left: 3px solid var(--po-anthracite);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.rb-brief-label {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.rb-specs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(37, 40, 42, 0.22);
+}
+
+.rb-spec {
+  padding: 0 18px;
+  border-left: 1px solid rgba(37, 40, 42, 0.34);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.rb-spec:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.rb-usecase-visual-wrap,
+.rb-workflow-visual,
+.rb-hero-visual,
+.rb-final-visual {
+  margin: 0;
+}
+
+.rb-workflow-visual img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.rb-usecase-visual-wrap {
+  min-width: 0;
+}
+
+.rb-format-frame {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--po-anthracite);
+}
+
+.rb-format-video {
+  width: 100%;
+  height: 100%;
+  background: var(--po-anthracite);
+  object-fit: cover;
+}
+
+.rb-format-frame--portrait .rb-format-video {
+  width: auto;
+  max-width: 58%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+
+.rb-format-controls {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.rb-format-toggle {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--po-anthracite);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--po-anthracite);
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.rb-format-toggle:hover {
+  background: var(--po-anthracite);
+  color: var(--po-white);
+}
+
+.rb-format-toggle .rb-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.rb-format-progress {
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--po-anthracite);
+  cursor: pointer;
+}
+
+.rb-format-time {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Workflow */
+
+.rb-workflow {
+  background: var(--po-workflow-grey);
+}
+
+.rb-workflow-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  align-items: start;
+  gap: clamp(44px, 7vw, 96px);
+}
+
+.rb-workflow-steps {
+  border-top: 1px solid rgba(37, 40, 42, 0.28);
+}
+
+.rb-workflow-step {
+  display: block;
+  width: 100%;
+  min-height: 76px;
+  padding: 20px 22px;
+  border: 0;
+  border-bottom: 1px solid rgba(37, 40, 42, 0.28);
+  background: transparent;
+  color: var(--po-anthracite);
+  font-size: clamp(22px, 2.1vw, 28px);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.rb-workflow-step:hover {
+  background: rgba(37, 40, 42, 0.06);
+}
+
+.rb-workflow-step[aria-pressed='true'] {
+  background: var(--po-anthracite);
+  color: var(--po-white);
+}
+
+.rb-workflow-detail {
+  margin-top: 36px;
+  padding-left: 22px;
+}
+
+.rb-workflow-detail h3 {
+  margin: 0;
+  font-family: 'Playsout', sans-serif;
+  font-size: clamp(34px, 3.2vw, 44px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.rb-workflow-detail p {
+  max-width: 550px;
+  margin: 18px 0 0;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+/* Showcase */
+
+.rb-showcase {
+  background: var(--po-studio-grey);
+}
+
+.rb-showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.76fr) minmax(0, 1.12fr);
+  align-items: start;
+  gap: clamp(18px, 2vw, 28px);
+}
+
+.rb-work-card {
+  min-width: 0;
+}
+
+.rb-work-card-media {
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--po-anthracite);
+}
+
+.rb-work-card--landscape .rb-work-card-media {
+  aspect-ratio: 16 / 9;
+}
+
+.rb-work-card--portrait .rb-work-card-media {
+  aspect-ratio: 4 / 5;
+}
+
+.rb-showcase-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rb-work-card-meta {
+  margin-top: 16px;
+}
+
+.rb-work-card-meta h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.rb-work-card-meta p {
+  margin: 4px 0 0;
+  color: rgba(37, 40, 42, 0.7);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Final CTA */
+
+.rb-final {
+  scroll-margin-top: 84px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  align-items: stretch;
+  min-height: 620px;
+  background: var(--po-studio-grey);
+  border-top: 1px solid rgba(37, 40, 42, 0.18);
+}
+
+.rb-final-visual {
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  min-width: 0;
+  background: var(--po-studio-grey);
+}
+
+.rb-final-visual img {
+  width: 100%;
+  height: 100%;
+  min-height: 620px;
+  object-fit: contain;
+  transform: scale(1.3);
+}
+
+.rb-final-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(72px, 8vw, 116px) max(var(--rb-gutter), calc((100vw - var(--rb-max)) / 2)) clamp(72px, 8vw, 116px) clamp(44px, 6vw, 88px);
+}
+
+.rb-final-copy h2 {
+  max-width: 680px;
+  margin: 0;
+  font-family: 'Playsout', sans-serif;
+  font-size: clamp(48px, 5vw, 72px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+
+.rb-final-copy p {
+  max-width: 540px;
+  margin: 26px 0 0;
+  font-size: 19px;
+  line-height: 1.58;
+}
+
+.rb-final-buttons {
+  margin-top: 38px;
+}
+
+/* Footer */
+
+.rb-footer {
+  padding: clamp(60px, 7vw, 88px) 0;
+  background: var(--po-anthracite);
+  color: var(--po-light-grey);
+}
+
+.rb-footer-inner {
+  display: grid;
+  grid-template-columns: minmax(280px, 1.5fr) repeat(3, minmax(130px, 0.72fr));
+  gap: clamp(36px, 6vw, 88px);
+  width: min(calc(100% - (var(--rb-gutter) * 2)), var(--rb-max));
+  margin: 0 auto;
+}
+
+.rb-footer-brand img {
+  width: 174px;
+  height: auto;
+}
+
+.rb-footer-brand p {
+  max-width: 390px;
+  margin: 24px 0 0;
+  color: var(--po-light-grey);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.rb-footer-col h2 {
+  margin: 0 0 18px;
+  color: var(--po-white);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.rb-footer-col a {
+  display: block;
+  width: fit-content;
+  margin: 11px 0;
+  color: var(--po-light-grey);
+  font-size: 15px;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.rb-footer-col a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.rb-footer :is(a, button):focus-visible {
+  outline-color: var(--po-white);
+}
+
+/* Download status */
+
+.rb-download-status {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 150;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 14px 18px;
+  border: 1px solid var(--po-white);
+  border-radius: 16px;
+  background: var(--po-anthracite);
+  color: var(--po-white);
+  font-size: 15px;
+  line-height: 1.45;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.rb-download-status.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* User-triggered transitions */
+
+.rb-fade {
+  animation: rbPanelIn 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes rbPanelIn {
+  from {
+    opacity: 0.55;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 1080px) {
+  .rb-header-inner {
+    gap: 22px;
+  }
+
+  .rb-brand {
+    gap: 14px;
+  }
+
+  .rb-brand-parent {
+    width: 138px;
+  }
+
+  .rb-brand-product {
+    font-size: 18px;
+  }
+
+  .rb-nav {
+    gap: 24px;
+  }
+
+  .rb-hero-copy {
+    padding-right: 32px;
+  }
+
+  .rb-hero-proof {
+    gap: 10px 22px;
+  }
+}
+
+@media (max-width: 960px) {
+  .rb-header-inner {
+    grid-template-columns: 1fr auto;
+    min-height: 76px;
+  }
+
+  .rb-nav {
+    display: none;
+  }
+
+  .rb-menu-button {
+    display: grid;
+  }
+
+  .rb-mobile-nav {
+    display: flex;
+    flex-direction: column;
+    max-height: 0;
+    padding: 0 var(--rb-gutter);
+    overflow: hidden;
+    border-top: 0 solid rgba(37, 40, 42, 0.18);
+    opacity: 0;
+    transition: max-height 280ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 180ms ease, padding 280ms cubic-bezier(0.2, 0.8, 0.2, 1), border-width 180ms ease;
+  }
+
+  .rb-mobile-nav.is-open {
+    max-height: 360px;
+    padding-top: 10px;
+    padding-bottom: 20px;
+    border-top-width: 1px;
+    opacity: 1;
+  }
+
+  .rb-mobile-nav a {
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(37, 40, 42, 0.16);
+    font-size: 22px;
+    font-weight: 550;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+
+  .rb-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .rb-hero-copy {
+    padding: 72px var(--rb-gutter) 56px;
+  }
+
+  .rb-hero-video {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .rb-section-head {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 24px;
+  }
+
+  .rb-section-head p {
+    max-width: 660px;
+  }
+
+  .rb-usecase-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .rb-usecase-stage {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .rb-usecase-copy {
+    max-width: 680px;
+  }
+
+  .rb-workflow-layout {
+    grid-template-columns: 1fr;
+    gap: 52px;
+  }
+
+  .rb-workflow-copy {
+    max-width: 680px;
+  }
+
+  .rb-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rb-work-card--landscape {
+    grid-column: span 2;
+  }
+
+  .rb-work-card--portrait {
+    grid-column: span 1;
+  }
+
+  .rb-final {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .rb-final-copy {
+    order: 1;
+    padding: 76px var(--rb-gutter);
+  }
+
+  .rb-final-visual {
+    order: 2;
+    aspect-ratio: 16 / 10;
+  }
+
+  .rb-final-visual img {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+    transform: scale(1.3);
+  }
+
+  .rb-footer-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rb-footer-brand {
+    grid-column: span 2;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 640px) {
+  .rb-header-inner {
+    gap: 12px;
+    min-height: 72px;
+  }
+
+  .rb-brand {
+    gap: 10px;
+  }
+
+  .rb-brand-parent {
+    width: 112px;
+  }
+
+  .rb-brand-rule {
+    height: 24px;
+  }
+
+  .rb-brand-product {
+    font-size: 16px;
+  }
+
+  .rb-header-download {
+    display: none;
+  }
+
+  .rb-menu-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .rb-hero-copy {
+    padding: 58px var(--rb-gutter) 46px;
+  }
+
+  .rb-hero h1 {
+    font-size: clamp(42px, 12vw, 54px);
+  }
+
+  .rb-hero-sub {
+    margin-top: 24px;
+    font-size: 18px;
+  }
+
+  .rb-hero-actions {
+    width: 100%;
+    margin-top: 32px;
+  }
+
+  .rb-hero-downloads,
+  .rb-download-choice,
+  .rb-hero-downloads > .rb-button,
+  .rb-final-buttons,
+  .rb-final-buttons .rb-download-choice,
+  .rb-final-buttons > .rb-button {
+    width: 100%;
+  }
+
+  .rb-download-choice > .rb-button {
+    width: 100%;
+  }
+
+  .rb-download-menu {
+    right: 0;
+    width: 100%;
+  }
+
+  .rb-hero-proof {
+    gap: 10px 20px;
+    margin-top: 38px;
+  }
+
+  .rb-hero-visual {
+    padding: 20px;
+  }
+
+  .rb-hero-video {
+    aspect-ratio: 16 / 9;
+  }
+
+  .rb-section {
+    scroll-margin-top: 72px;
+    padding: 76px 0;
+  }
+
+  .rb-section-head {
+    margin-bottom: 38px;
+  }
+
+  .rb-section-head h2 {
+    font-size: clamp(38px, 10.5vw, 48px);
+  }
+
+  .rb-section-head p {
+    font-size: 17px;
+  }
+
+  .rb-usecase-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 42px;
+  }
+
+  .rb-usecase-tab {
+    min-height: 56px;
+    padding: 15px 10px;
+    font-size: 14px;
+  }
+
+  .rb-usecase-stage {
+    gap: 38px;
+  }
+
+  .rb-usecase-copy h3 {
+    font-size: clamp(34px, 9.5vw, 44px);
+  }
+
+  .rb-usecase-description {
+    font-size: 17px;
+  }
+
+  .rb-brief {
+    margin-top: 26px;
+    padding-left: 16px;
+    font-size: 16px;
+  }
+
+  .rb-specs {
+    margin-top: 28px;
+  }
+
+  .rb-spec {
+    padding: 0 12px;
+  }
+
+  .rb-workflow-step {
+    min-height: 68px;
+    padding: 18px 18px;
+    font-size: 22px;
+  }
+
+  .rb-workflow-detail {
+    margin-top: 30px;
+    padding-left: 18px;
+  }
+
+  .rb-workflow-detail h3 {
+    font-size: 34px;
+  }
+
+  .rb-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rb-work-card--landscape,
+  .rb-work-card--portrait {
+    grid-column: auto;
+  }
+
+  .rb-work-card--portrait .rb-work-card-media {
+    aspect-ratio: 4 / 5;
+  }
+
+  .rb-final-copy {
+    padding: 68px var(--rb-gutter);
+  }
+
+  .rb-final-copy h2 {
+    font-size: clamp(42px, 11.5vw, 54px);
+  }
+
+  .rb-final-copy p {
+    font-size: 17px;
+  }
+
+  .rb-final-visual {
+    aspect-ratio: 4 / 3;
+  }
+
+  .rb-final-visual img {
+    height: 100%;
+    transform: scale(1.45);
+  }
+
+  .rb-footer-inner {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  .rb-footer-brand {
+    grid-column: auto;
+  }
+
+  .rb-download-status {
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    max-width: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .rb-brand-parent {
+    width: 102px;
+  }
+
+  .rb-brand-product {
+    font-size: 15px;
+  }
+
+  .rb-hero h1 {
+    font-size: 40px;
+  }
+
+  .rb-spec {
+    padding: 0 9px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

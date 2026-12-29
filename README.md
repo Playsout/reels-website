@@ -1,8 +1,9 @@
 # ReelsBuddy Website
 
-Static, dependency-light implementation of the ReelsBuddy Cut Room site concept.
-It targets `https://reels.playsout.com` and clearly labels all currently
-illustrated media as concept previews.
+Static, dependency-light implementation of the ReelsBuddy website as an
+endorsed Playsout product. The site follows the approved Playsout identity:
+official master logo, Playsout and Red Hat Display typefaces, approved colour
+tokens and 3D material renders. It targets `https://reels.playsout.com`.
 
 ## Run Locally
 
@@ -41,32 +42,39 @@ window.REELSBUDDY_SITE_CONFIG = {
 };
 ```
 
-While a URL is empty, the matching download button shows a localized
-availability message rather than linking to a broken file.
+While a URL is empty, the matching download button shows an availability
+message rather than linking to a broken file.
 
-## Languages
+## Language
 
-- `/` opens in English.
-- `/?lang=zh` opens in Simplified Chinese.
-- The language switch updates the URL and stores the preference locally.
-- Language-specific metadata and accessible labels are updated client-side.
+The homepage is English only, in line with the current Playsout brand
+guideline. The starter legal pages keep their existing bilingual renderer for
+legal accessibility; a formal Chinese homepage extension still requires an
+approved language policy and approved CJK typography.
 
 ## Files
 
 - `index.html`: production homepage.
 - `styles.css`: homepage design system and responsive layout.
-- `app.js`: language state, tabs, canvas interactions, navigation and download UI.
+- `app.js`: format tabs, workflow steps, navigation, showcase motion and download UI.
 - `site-config.js`: deployment-owned download URLs.
 - `privacy.html` / `terms.html`: starter legal pages in English and Chinese.
 - `legal.css` / `legal.js`: legal page presentation and language switching.
-- `assets/manrope-latin.woff2`: self-hosted Latin display font.
-- `assets/noto-sans-sc-subset.woff2`: Chinese page-copy subset of Noto Sans SC.
-- `assets/OFL-noto-sans-sc.txt`: license for the subsetted Noto Sans SC font.
-- `assets/reelsbuddy-icon.png`: current app icon and favicon. The website header
-  uses a wordmark-only lockup until the brand mark is final.
-- `assets/og-reelsbuddy.jpg`: optimized 1200x630 social sharing card.
-- `assets/icons.svg`: a small sprite containing only the Lucide icons used by
-  the site.
+- `assets/brand/playsout-logo-horizontal-anthracite.svg` and
+  `assets/brand/playsout-logo-horizontal-white.svg`: official Playsout master
+  lockups used in the header and footer.
+- `assets/brand/playsout-semibold.woff2`: approved Playsout headline face.
+- `assets/brand/redhatdisplay-variable.ttf`: approved Red Hat Display variable
+  text face.
+- `assets/brand/OFL-RedHatDisplay.txt`: SIL Open Font License for Red Hat
+  Display.
+- `assets/brand/playsout-app-icon.png`: approved Playsout icon source, used to
+  generate the favicon and install icons.
+- `assets/brand/playsout-icons-sprite.svg`: approved Playsout interface icons.
+- `assets/brand/renders/*.png`: approved 3D material renders used in the
+  workflow and final CTA. The hero temporarily uses `assets/banner.mp4`.
+- `assets/brand/og-reelsbuddy.jpg`: 1200x630 social sharing card generated from
+  the new homepage hero.
 - `_headers`: cache and security defaults for Netlify or Cloudflare Pages.
 - `deploy/nginx.conf.example`: self-hosted Nginx baseline with gzip and cache
   policy.
@@ -88,33 +96,36 @@ Range-capable static server when testing seeking locally.
 ## Performance
 
 - No framework runtime and no third-party network requests.
-- Icons are shipped as a 3.4KB local SVG sprite containing only the symbols
-  used by the page.
-- The header uses a 96px logo asset instead of the 1024px source icon.
-- Manrope and the Noto Sans SC page subset are self-hosted and preloaded.
+- Icons are drawn from the approved Playsout sprite, with no third-party icon
+  library at runtime.
+- The header uses the official vector horizontal lockup; raster icons are
+  generated only for browser and install surfaces.
+- Playsout SemiBold and Red Hat Display are self-hosted and preloaded.
 - HTML, CSS and JavaScript compress well with Brotli. Keep Brotli enabled for
   HTML, CSS, JavaScript and SVG on the production host.
-- Do not add a full icon library back to the page for one or two new icons;
-  extend `assets/icons.svg` instead.
+- Do not add a second icon library. Request new symbols in the approved
+  Playsout icon style when an icon is missing.
 - The production page can run under a self-only CSP. Inline style attributes
   were removed; the only inline script is the hashed JSON-LD block on the home
   page.
 
-Re-run Lighthouse against the deployed HTTPS host after enabling Brotli. The
-Chinese font is a page-copy subset, not the full Noto Sans SC family.
+Re-run Lighthouse against the deployed HTTPS host after enabling Brotli.
 
 ## Accessibility
 
-The revised homepage was audited with axe-core 4.11 against WCAG 2.0/2.1/2.2 A
-and AA at 1440px and 390px in both English and Simplified Chinese. The final
-matrix reported zero violations. Responsive checks at 320px, 390px, 768px and
-1440px reported no horizontal overflow.
+The homepage includes semantic landmarks, keyboard-operable format tabs,
+visible focus styles and reduced-motion handling. The first design pass was
+checked at 320px, 390px, 768px and 1440px for horizontal overflow and runtime
+errors. Run the full axe/Lighthouse and real-device matrix again before launch.
 
 ## Launch Checklist
 
 - Replace the starter legal copy with counsel-reviewed policy text.
 - Add real installer URLs in `site-config.js`.
-- Replace illustrated media cards with approved product footage when available.
-- Confirm Playsout branding, copyright and company contact details.
+- Replace the remaining concept footage in the Work section with approved
+  ReelsBuddy output footage and product captures.
+- Confirm the formal ReelsBuddy sub-brand lockup, product copy, copyright and
+  company contact details with Playsout.
+- Complete the deferred performance and mobile pacing pass before launch.
 - Add analytics only after a privacy decision and consent strategy are approved.
 - Verify `og:image` with the final social sharing asset.
