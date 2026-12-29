@@ -145,9 +145,10 @@ outputs before launch.
 
 ### Final CTA And Footer
 
-The final section pairs the official transparent chameleon-skin render with
-the download actions on a continuous Studio Grey background. The footer uses
-the official white Playsout lockup on Anthracite.
+The final download CTA is a compact, contained component rather than a
+full-height band. It pairs a small official transparent chameleon-skin render
+with the download actions on a continuous Studio Grey background. The footer
+uses the official white Playsout lockup on Anthracite.
 
 ## 8. Motion
 
